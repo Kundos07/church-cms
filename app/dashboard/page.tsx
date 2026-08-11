@@ -43,7 +43,7 @@ export default async function Page() {
       .maybeSingle();
 
     let myCelebration = null;
-    if (memberRow) {
+    if (memberRow && profile?.church_id) {
       const { data: myCelebrations } = await supabase.rpc("get_upcoming_celebrations", {
         church_id_param: profile.church_id,
         days_ahead: 7,
@@ -175,10 +175,12 @@ export default async function Page() {
     .order("event_date", { ascending: true })
     .limit(3);
 
-  const { data: upcomingCelebrations } = await supabase.rpc("get_upcoming_celebrations", {
-    church_id_param: profile.church_id,
-    days_ahead: 7,
-  });
+  const { data: upcomingCelebrations } = profile?.church_id
+    ? await supabase.rpc("get_upcoming_celebrations", {
+        church_id_param: profile.church_id,
+        days_ahead: 7,
+      })
+    : { data: [] };
 
   // This month's giving (income only)
   const now = new Date();
