@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -55,7 +55,7 @@ export default function DepartmentForm({ teamMembers }: DepartmentFormProps) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183149]"
+        className="inline-flex items-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c]"
       >
         <Plus size={16} />
         Add Department
@@ -66,7 +66,7 @@ export default function DepartmentForm({ teamMembers }: DepartmentFormProps) {
   return (
     <div className="mb-6 rounded-2xl border border-zinc-100 bg-white p-6 shadow-xl shadow-zinc-200/50">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-[#1F3A5F]">New Department</h2>
+        <h2 className="text-lg font-semibold text-[#252525]">New Department</h2>
         <button
           type="button"
           onClick={() => setIsOpen(false)}
@@ -97,7 +97,7 @@ export default function DepartmentForm({ teamMembers }: DepartmentFormProps) {
               onChange={(event) => setName(event.target.value)}
               required
               placeholder="Department name"
-              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             />
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function DepartmentForm({ teamMembers }: DepartmentFormProps) {
               id="deptLeader"
               value={leaderId}
               onChange={(event) => setLeaderId(event.target.value)}
-              className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             >
               <option value="">No leader assigned</option>
               {teamMembers.map((member) => (
@@ -125,10 +125,10 @@ export default function DepartmentForm({ teamMembers }: DepartmentFormProps) {
         <button
           type="submit"
           disabled={isLoading}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183149] disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
         >
           {isLoading ? <Loader2 className="animate-spin" size={18} /> : <CheckCircle size={18} />}
-          <span>{isLoading ? "Creating…" : "Create Department"}</span>
+          <span>{isLoading ? "Creatingâ€¦" : "Create Department"}</span>
         </button>
       </form>
     </div>

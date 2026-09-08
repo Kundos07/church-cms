@@ -21,6 +21,7 @@ import {
   Wallet,
   DollarSign,
   HeartHandshake,
+  Settings,
 } from "lucide-react";
 
 type NavLink = {
@@ -81,6 +82,7 @@ const groups: NavGroup[] = [attendanceGroup, peopleGroup, communicationGroup];
 
 const teamItem: NavLink = { label: "Team", href: "/dashboard/team", icon: Users, roles: ["admin"] };
 const financeItem: NavLink = { label: "Finance", href: "/dashboard/finance", icon: Wallet, roles: ["admin", "finance"] };
+const settingsItem: NavLink = { label: "Settings", href: "/dashboard/settings", icon: Settings, roles: ["admin"] };
 const careItem: NavLink = { label: "Pastoral Care", href: "/dashboard/care", icon: HeartHandshake, roles: ["admin"] };
 const eventsItem: NavLink = {
   label: "Events",
@@ -143,7 +145,7 @@ export default function SidebarNav({ role }: { role: string }) {
         href={item.href}
         className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition-colors ${
           active
-            ? "bg-white text-[#1F3A5F] shadow-sm"
+            ? "bg-white text-[#252525] shadow-sm"
             : "text-white/70 hover:bg-white/10 hover:text-white"
         } ${nested ? "" : ""}`}
       >
@@ -237,7 +239,7 @@ export default function SidebarNav({ role }: { role: string }) {
                 href={item.href}
                 className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
                   isLinkActive(item.href)
-                    ? "bg-white text-[#1F3A5F] shadow-sm"
+                    ? "bg-white text-[#252525] shadow-sm"
                     : "text-white/80 hover:bg-white/[0.06] hover:text-white"
                 }`}
               >
@@ -254,6 +256,7 @@ export default function SidebarNav({ role }: { role: string }) {
         <div className="mt-1 border-t border-white/10 pt-2">
           {renderLink(teamItem)}
           {renderLink(financeItem)}
+          {renderLink(settingsItem)}
           {renderLink(careItem)}
         </div>
       ) : null}

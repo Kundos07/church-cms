@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { Briefcase, Users } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import DepartmentForm from "./department-form";
@@ -78,7 +78,7 @@ export default async function DepartmentsPage() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">People</div>
-          <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">Groups & Departments</h1>
+          <h1 className="mt-2 text-3xl font-semibold text-[#252525]">Groups & Departments</h1>
           <p className="mt-2 text-sm text-zinc-600">Ministry groups and departments in your church.</p>
         </div>
         {isAdmin ? <DepartmentForm teamMembers={teamMembers} /> : null}
@@ -86,10 +86,10 @@ export default async function DepartmentsPage() {
 
       {departmentList.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-white p-10 text-center shadow-xl shadow-zinc-200/50">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1F3A5F]/10 text-[#1F3A5F]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#252525]/10 text-[#252525]">
             <Briefcase size={28} />
           </div>
-          <h2 className="text-xl font-semibold text-[#1F3A5F]">No departments yet</h2>
+          <h2 className="text-xl font-semibold text-[#252525]">No departments yet</h2>
           <p className="mt-2 text-sm text-zinc-600">
             {isAdmin ? "Create your first department using the button above." : "No departments have been created yet."}
           </p>
@@ -112,7 +112,7 @@ export default async function DepartmentsPage() {
                 <tr key={department.id} className="hover:bg-zinc-50">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
-                      <Briefcase size={16} className="text-[#1F3A5F]" />
+                      <Briefcase size={16} className="text-[#252525]" />
                       <span className="text-sm font-semibold text-zinc-900">{department.name}</span>
                     </div>
                   </td>
@@ -122,7 +122,7 @@ export default async function DepartmentsPage() {
                     )}
                   </td>
                   <td className="px-6 py-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1F3A5F]/10 px-3 py-1 text-xs font-semibold text-[#1F3A5F]">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#252525]/10 px-3 py-1 text-xs font-semibold text-[#252525]">
                       <Users size={12} />
                       {memberCounts.get(department.id) ?? 0}
                     </span>

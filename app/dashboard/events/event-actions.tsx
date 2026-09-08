@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -113,27 +113,27 @@ export default function EventActions({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Title"
-          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         />
         <textarea
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Description"
           rows={2}
-          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         />
         <div className="grid grid-cols-2 gap-2">
           <input
             type="date"
             value={eventDate}
             onChange={(e) => setEventDate(e.target.value)}
-            className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+            className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
           />
           <input
             type="time"
             value={eventTime}
             onChange={(e) => setEventTime(e.target.value)}
-            className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+            className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
           />
         </div>
         <input
@@ -141,12 +141,12 @@ export default function EventActions({
           value={location}
           onChange={(e) => setLocation(e.target.value)}
           placeholder="Location"
-          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         />
         <select
           value={departmentId}
           onChange={(e) => setDepartmentId(e.target.value)}
-          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         >
           <option value="">Church-wide</option>
           {departments.map((d) => (
@@ -158,7 +158,7 @@ export default function EventActions({
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F3A5F] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#252525] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
           >
             {isSaving ? <Loader2 className="animate-spin" size={14} /> : <CheckCircle size={14} />}
             Save

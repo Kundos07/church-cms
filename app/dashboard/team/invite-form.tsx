@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -62,7 +62,7 @@ export default function InviteForm({ departments }: InviteFormProps) {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="w-full rounded-2xl border border-zinc-300 px-4 py-3 text-sm outline-none ring-0 transition focus:border-[#1F3A5F]"
+          className="w-full rounded-2xl border border-zinc-300 px-4 py-3 text-sm outline-none ring-0 transition focus:border-[#252525]"
           placeholder="team-member@example.com"
         />
       </div>
@@ -76,7 +76,7 @@ export default function InviteForm({ departments }: InviteFormProps) {
             id="role"
             value={role}
             onChange={(event) => setRole(event.target.value)}
-            className="w-full rounded-2xl border border-zinc-300 px-4 py-3 text-sm outline-none transition focus:border-[#1F3A5F]"
+            className="w-full rounded-2xl border border-zinc-300 px-4 py-3 text-sm outline-none transition focus:border-[#252525]"
           >
             <option value="clerk">Clerk</option>
             <option value="dept_head">Department Head</option>
@@ -93,7 +93,7 @@ export default function InviteForm({ departments }: InviteFormProps) {
             id="department"
             value={departmentId}
             onChange={(event) => setDepartmentId(event.target.value)}
-            className="w-full rounded-2xl border border-zinc-300 px-4 py-3 text-sm outline-none transition focus:border-[#1F3A5F]"
+            className="w-full rounded-2xl border border-zinc-300 px-4 py-3 text-sm outline-none transition focus:border-[#252525]"
           >
             <option value="">No department</option>
             {departments.map((department) => (
@@ -108,7 +108,7 @@ export default function InviteForm({ departments }: InviteFormProps) {
       <button
         type="submit"
         disabled={loading}
-        className="rounded-2xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#16304d] disabled:cursor-not-allowed disabled:opacity-70"
+        className="rounded-2xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:cursor-not-allowed disabled:opacity-70"
       >
         {loading ? "Sending..." : "Send invite"}
       </button>
@@ -118,3 +118,4 @@ export default function InviteForm({ departments }: InviteFormProps) {
     </form>
   );
 }
+

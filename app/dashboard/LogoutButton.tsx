@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -25,7 +25,7 @@ export default function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="flex items-center gap-2 bg-[#1F3A5F] text-white px-4 py-2 rounded-xl hover:bg-[#183149] transition-colors"
+      className="flex items-center gap-2 bg-[#252525] text-white px-4 py-2 rounded-xl hover:bg-[#9c4d3c] transition-colors"
       disabled={loading}
     >
       {loading ? <Loader2 className="animate-spin" size={16} /> : <LogOut size={16} />}
@@ -33,3 +33,4 @@ export default function LogoutButton() {
     </button>
   );
 }
+

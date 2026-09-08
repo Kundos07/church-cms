@@ -91,7 +91,7 @@ export default async function AttendanceTrendsPage() {
     <div className="mx-auto max-w-6xl">
       <div className="mb-6">
         <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Attendance</div>
-        <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">Attendance Trends</h1>
+        <h1 className="mt-2 text-3xl font-semibold text-[#252525]">Attendance Trends</h1>
         <p className="mt-2 text-sm text-zinc-600">Attendance patterns across recent services.</p>
       </div>
 

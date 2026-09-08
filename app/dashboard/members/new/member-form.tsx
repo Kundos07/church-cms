@@ -122,7 +122,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
               onChange={(event) => setFullName(event.target.value)}
               required
               placeholder="Full name"
-              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             />
           </div>
         </div>
@@ -139,7 +139,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
               placeholder="Phone number"
-              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             />
           </div>
         </div>
@@ -156,7 +156,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Email address"
-              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             />
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
               type="date"
               value={dob}
               onChange={(event) => setDob(event.target.value)}
-              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             />
           </div>
         </div>
@@ -189,7 +189,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
               onChange={(event) => setAddress(event.target.value)}
               placeholder="Home address (optional)"
               rows={3}
-              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             />
           </div>
         </div>
@@ -213,7 +213,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
                 setPhotoPreview(null);
               }
             }}
-            className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+            className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
           />
           {photoPreview ? (
             <div className="mt-3">
@@ -237,7 +237,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
                 id="gender"
                 value={gender}
                 onChange={(event) => setGender(event.target.value)}
-                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
               >
                 <option value="">Not specified</option>
                 <option value="male">Male</option>
@@ -256,7 +256,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
                 id="maritalStatus"
                 value={maritalStatus}
                 onChange={(event) => setMaritalStatus(event.target.value)}
-                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
               >
                 <option value="">Not specified</option>
                 <option value="single">Single</option>
@@ -275,7 +275,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
               id="status"
               value={status}
               onChange={(event) => setStatus(event.target.value)}
-              className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             >
               <option value="active">Active</option>
               <option value="inactive">Inactive</option>
@@ -288,7 +288,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
               id="memberType"
               value={memberType}
               onChange={(event) => setMemberType(event.target.value)}
-              className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             >
               <option value="member">Member</option>
               <option value="visitor">Visitor</option>
@@ -304,7 +304,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
             id="department"
             value={departmentId}
             onChange={(event) => setDepartmentId(event.target.value)}
-            className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+            className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
           >
             <option value="">No department</option>
             {departments.map((department) => (
@@ -317,7 +317,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white hover:bg-[#183149] transition-colors disabled:opacity-60"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white hover:bg-[#9c4d3c] transition-colors disabled:opacity-60"
           >
             {isLoading ? <Loader2 className="animate-spin" size={18} /> : <CheckCircle size={18} />}
             <span>{isLoading ? "Saving…" : "Save member"}</span>

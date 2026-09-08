@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -158,7 +158,7 @@ export default function CareActions({
         <select
           value={recordType}
           onChange={(e) => setRecordType(e.target.value)}
-          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         >
           {RECORD_TYPES.map((t) => (
             <option key={t.value} value={t.value}>{t.label}</option>
@@ -169,19 +169,19 @@ export default function CareActions({
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Title"
-          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         />
         <textarea
           value={details}
           onChange={(e) => setDetails(e.target.value)}
           placeholder="Details"
           rows={2}
-          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         />
         <select
           value={memberId}
           onChange={(e) => setMemberId(e.target.value)}
-          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         >
           <option value="">Not linked</option>
           {members.map((m) => (
@@ -191,7 +191,7 @@ export default function CareActions({
         <select
           value={assignedTo}
           onChange={(e) => setAssignedTo(e.target.value)}
-          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         >
           <option value="">Unassigned</option>
           {staff.map((s) => (
@@ -202,14 +202,14 @@ export default function CareActions({
           type="date"
           value={careDate}
           onChange={(e) => setCareDate(e.target.value)}
-          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         />
         <div className="flex gap-2 pt-1">
           <button
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F3A5F] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#252525] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
           >
             {isSaving ? <Loader2 className="animate-spin" size={14} /> : <CheckCircle size={14} />}
             Save
@@ -250,7 +250,7 @@ export default function CareActions({
           type="button"
           onClick={handleStatusAdvance}
           disabled={isUpdatingStatus}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#B8860B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#a57508] disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[#B65F4A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#9c4d3c] disabled:opacity-60"
         >
           {isUpdatingStatus ? <Loader2 className="animate-spin" size={13} /> : <ArrowRight size={13} />}
           {STATUS_LABELS[currentStatus]}

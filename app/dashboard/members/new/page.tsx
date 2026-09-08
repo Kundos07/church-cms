@@ -39,7 +39,7 @@ export default async function NewMemberPage() {
   return (
     <div className="max-w-3xl mx-auto">
         <div className="mb-6 rounded-2xl bg-white p-6 shadow-xl shadow-zinc-200/50 border border-zinc-100">
-          <h1 className="text-3xl font-semibold text-[#1F3A5F]">Add Member</h1>
+          <h1 className="text-3xl font-semibold text-[#252525]">Add Member</h1>
           <p className="mt-2 text-sm text-zinc-600">Create a new member and assign them to a ministry department.</p>
         </div>
         <MemberForm departments={departments ?? []} />

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import { CheckCircle2, Circle, CalendarDays, Layers3, Loader2, CheckCircle, AlertCircle } from "lucide-react";
@@ -132,7 +132,7 @@ export default function AttendanceForm({ departments, initialServiceDate }: Atte
                 id="department"
                 value={selectedDepartmentId}
                 onChange={(event) => setSelectedDepartmentId(event.target.value)}
-                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
                 required
               >
                 <option value="">Select a department</option>
@@ -154,7 +154,7 @@ export default function AttendanceForm({ departments, initialServiceDate }: Atte
                 type="date"
                 value={serviceDate}
                 onChange={(event) => setServiceDate(event.target.value)}
-                className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
                 required
               />
             </div>
@@ -163,10 +163,10 @@ export default function AttendanceForm({ departments, initialServiceDate }: Atte
           <button
             type="submit"
             disabled={isLoadingMembers || !selectedDepartmentId}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183149] disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
           >
             {isLoadingMembers ? <Loader2 className="animate-spin" size={18} /> : <CheckCircle2 size={18} />}
-            <span>{isLoadingMembers ? "Loading members…" : "Continue to attendance"}</span>
+            <span>{isLoadingMembers ? "Loading membersâ€¦" : "Continue to attendance"}</span>
           </button>
         </form>
       </div>
@@ -175,7 +175,7 @@ export default function AttendanceForm({ departments, initialServiceDate }: Atte
         <div className="rounded-2xl border border-zinc-100 bg-white p-8 shadow-xl shadow-zinc-200/50">
           <div className="mb-5 flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-semibold text-[#1F3A5F]">Attendance Checklist</h2>
+              <h2 className="text-xl font-semibold text-[#252525]">Attendance Checklist</h2>
               <p className="mt-1 text-sm text-zinc-600">
                 {presentCount} of {members.length} marked present
               </p>
@@ -183,7 +183,7 @@ export default function AttendanceForm({ departments, initialServiceDate }: Atte
             <button
               type="button"
               onClick={handleReset}
-              className="text-sm font-semibold text-[#B8860B] transition hover:text-[#a57508]"
+              className="text-sm font-semibold text-[#B65F4A] transition hover:text-[#9c4d3c]"
             >
               Take another department
             </button>
@@ -222,10 +222,10 @@ export default function AttendanceForm({ departments, initialServiceDate }: Atte
               type="button"
               onClick={handleSaveAttendance}
               disabled={isSaving}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B8860B] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#a57508] disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B65F4A] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
             >
               {isSaving ? <Loader2 className="animate-spin" size={18} /> : <CheckCircle2 size={18} />}
-              <span>{isSaving ? "Saving attendance…" : "Save Attendance"}</span>
+              <span>{isSaving ? "Saving attendanceâ€¦" : "Save Attendance"}</span>
             </button>
           </div>
         </div>
@@ -233,3 +233,4 @@ export default function AttendanceForm({ departments, initialServiceDate }: Atte
     </div>
   );
 }
+

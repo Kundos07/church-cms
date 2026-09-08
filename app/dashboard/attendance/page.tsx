@@ -45,14 +45,14 @@ export default async function AttendancePage() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Attendance</div>
-          <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">Take Attendance</h1>
+          <h1 className="mt-2 text-3xl font-semibold text-[#252525]">Take Attendance</h1>
           <p className="mt-2 text-sm text-zinc-600">
             Select a department and service date to record attendance for your members.
           </p>
         </div>
         <Link
           href="/dashboard/attendance/history"
-          className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-[#1F3A5F] shadow-sm transition hover:bg-zinc-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-[#252525] shadow-sm transition hover:bg-zinc-50"
         >
           <History size={16} />
           View Attendance History

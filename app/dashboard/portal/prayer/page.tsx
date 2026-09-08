@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { HeartHandshake } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import PrayerRequestForm from "./prayer-request-form";
@@ -66,7 +66,7 @@ export default async function MyPrayerRequestsPage() {
     <div className="mx-auto max-w-2xl">
       <div className="mb-6">
         <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">My Portal</div>
-        <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">Prayer Requests</h1>
+        <h1 className="mt-2 text-3xl font-semibold text-[#252525]">Prayer Requests</h1>
         <p className="mt-2 text-sm text-zinc-600">Submit a prayer request and track its status.</p>
       </div>
 
@@ -74,10 +74,10 @@ export default async function MyPrayerRequestsPage() {
 
       {prayerList.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-dashed border-zinc-200 bg-white p-10 text-center shadow-xl shadow-zinc-200/50">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1F3A5F]/10 text-[#1F3A5F]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#252525]/10 text-[#252525]">
             <HeartHandshake size={28} />
           </div>
-          <h2 className="text-xl font-semibold text-[#1F3A5F]">No prayer requests yet</h2>
+          <h2 className="text-xl font-semibold text-[#252525]">No prayer requests yet</h2>
         </div>
       ) : (
         <div className="mt-6 space-y-4">
@@ -85,7 +85,7 @@ export default async function MyPrayerRequestsPage() {
             <div key={record.id} className="rounded-2xl border border-zinc-100 bg-white p-6 shadow-xl shadow-zinc-200/50">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h3 className="font-semibold text-[#1F3A5F]">{record.title}</h3>
+                  <h3 className="font-semibold text-[#252525]">{record.title}</h3>
                   {record.details ? <p className="mt-1 text-sm text-zinc-600">{record.details}</p> : null}
                   <div className="mt-2 text-xs text-zinc-500">{formatDate(record.care_date)}</div>
                 </div>

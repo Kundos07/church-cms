@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import ImportForm from "./import-form";
 
@@ -32,7 +32,7 @@ export default async function ImportMembersPage() {
     <div className="mx-auto max-w-5xl">
       <div className="mb-6">
         <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Members</div>
-        <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">Import Members</h1>
+        <h1 className="mt-2 text-3xl font-semibold text-[#252525]">Import Members</h1>
         <p className="mt-2 text-sm text-zinc-600">
           Upload a CSV file with member details and import them into your church directory.
         </p>
@@ -42,3 +42,4 @@ export default async function ImportMembersPage() {
     </div>
   );
 }
+

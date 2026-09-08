@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { Calendar, CheckCircle2, XCircle } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -58,7 +58,7 @@ export default async function MyAttendancePage() {
     <div className="mx-auto max-w-2xl">
       <div className="mb-6">
         <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">My Portal</div>
-        <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">My Attendance</h1>
+        <h1 className="mt-2 text-3xl font-semibold text-[#252525]">My Attendance</h1>
         <p className="mt-2 text-sm text-zinc-600">
           {totalCount > 0 ? `Present at ${presentCount} of ${totalCount} tracked services.` : "Your attendance history."}
         </p>
@@ -66,10 +66,10 @@ export default async function MyAttendancePage() {
 
       {attendanceList.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-white p-10 text-center shadow-xl shadow-zinc-200/50">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1F3A5F]/10 text-[#1F3A5F]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#252525]/10 text-[#252525]">
             <Calendar size={28} />
           </div>
-          <h2 className="text-xl font-semibold text-[#1F3A5F]">No attendance recorded yet</h2>
+          <h2 className="text-xl font-semibold text-[#252525]">No attendance recorded yet</h2>
         </div>
       ) : (
         <div className="overflow-hidden rounded-3xl border border-zinc-100 bg-white shadow-xl shadow-zinc-200/50">
@@ -85,7 +85,7 @@ export default async function MyAttendancePage() {
               {attendanceList.map((record) => (
                 <tr key={record.id}>
                   <td className="px-6 py-4 text-sm text-zinc-700">{formatDate(record.service_date)}</td>
-                  <td className="px-6 py-4 text-sm text-zinc-700">{record.departments?.name ?? "—"}</td>
+                  <td className="px-6 py-4 text-sm text-zinc-700">{record.departments?.name ?? "â€”"}</td>
                   <td className="px-6 py-4">
                     <span
                       className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
@@ -105,3 +105,4 @@ export default async function MyAttendancePage() {
     </div>
   );
 }
+

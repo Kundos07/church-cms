@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { HeartHandshake, User } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import CareForm from "./care-form";
@@ -112,7 +112,7 @@ export default async function CarePage({
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Pastoral Care</div>
-          <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">Care & Prayer Requests</h1>
+          <h1 className="mt-2 text-3xl font-semibold text-[#252525]">Care & Prayer Requests</h1>
           <p className="mt-2 text-sm text-zinc-600">
             {newCount > 0 ? `${newCount} new, ` : ""}{inProgressCount > 0 ? `${inProgressCount} in progress` : "Track pastoral visits, calls, and prayer requests."}
           </p>
@@ -132,7 +132,7 @@ export default async function CarePage({
             href={f.value ? `/dashboard/care?status=${f.value}` : "/dashboard/care"}
             className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
               statusFilter === f.value
-                ? "bg-[#1F3A5F] text-white"
+                ? "bg-[#252525] text-white"
                 : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
             }`}
           >
@@ -143,10 +143,10 @@ export default async function CarePage({
 
       {visibleRecords.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-white p-10 text-center shadow-xl shadow-zinc-200/50">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1F3A5F]/10 text-[#1F3A5F]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#252525]/10 text-[#252525]">
             <HeartHandshake size={28} />
           </div>
-          <h2 className="text-xl font-semibold text-[#1F3A5F]">No records yet</h2>
+          <h2 className="text-xl font-semibold text-[#252525]">No records yet</h2>
           <p className="mt-2 text-sm text-zinc-600">Log a prayer request, visitation, or call using the button above.</p>
         </div>
       ) : (
@@ -156,14 +156,14 @@ export default async function CarePage({
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full bg-[#1F3A5F]/10 px-3 py-1 text-xs font-semibold text-[#1F3A5F]">
+                    <span className="rounded-full bg-[#252525]/10 px-3 py-1 text-xs font-semibold text-[#252525]">
                       {TYPE_LABELS[record.record_type] ?? record.record_type}
                     </span>
                     <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusBadge(record.status)}`}>
                       {record.status.replace("_", " ")}
                     </span>
                   </div>
-                  <h3 className="mt-2 text-lg font-semibold text-[#1F3A5F]">{record.title}</h3>
+                  <h3 className="mt-2 text-lg font-semibold text-[#252525]">{record.title}</h3>
                   {record.details ? <p className="mt-1 text-sm text-zinc-600">{record.details}</p> : null}
                   <div className="mt-3 flex flex-wrap gap-4 text-xs text-zinc-500">
                     <span>{formatDate(record.care_date)}</span>

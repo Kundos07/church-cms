@@ -65,7 +65,7 @@ export default async function MemberDetailPage({ params }: { params: Promise<{ i
       <div className="mb-6">
         <Link
           href="/dashboard/members"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#1F3A5F] transition hover:text-[#183149]"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#252525] transition hover:text-[#9c4d3c]"
         >
           <ArrowLeft size={16} />
           Back to Members

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, CartesianGrid } from "recharts";
 
@@ -13,8 +13,8 @@ interface DemographicsChartsProps {
   ageData: ChartDatum[];
 }
 
-const GENDER_COLORS = ["#1F3A5F", "#B8860B", "#94a3b8"];
-const MARITAL_COLORS = ["#1F3A5F", "#B8860B", "#0EA5E9", "#10B981", "#94a3b8"];
+const GENDER_COLORS = ["#252525", "#B65F4A", "#94a3b8"];
+const MARITAL_COLORS = ["#252525", "#B65F4A", "#0EA5E9", "#10B981", "#94a3b8"];
 
 export default function DemographicsCharts({ genderData, maritalData, ageData }: DemographicsChartsProps) {
   const hasAnyData = genderData.length > 0 || maritalData.length > 0 || ageData.length > 0;
@@ -74,7 +74,7 @@ export default function DemographicsCharts({ genderData, maritalData, ageData }:
               <XAxis dataKey="name" tick={{ fontSize: 10 }} />
               <YAxis tick={{ fontSize: 10 }} allowDecimals={false} />
               <Tooltip />
-              <Bar dataKey="value" fill="#1F3A5F" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="value" fill="#252525" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}
@@ -82,3 +82,4 @@ export default function DemographicsCharts({ genderData, maritalData, ageData }:
     </div>
   );
 }
+

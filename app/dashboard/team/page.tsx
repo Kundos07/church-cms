@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import InviteForm from "./invite-form";
 import TeamMemberActions from "./team-member-actions";
@@ -70,7 +70,7 @@ export default async function TeamPage() {
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Team</div>
-          <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">Team Members</h1>
+          <h1 className="mt-2 text-3xl font-semibold text-[#252525]">Team Members</h1>
           <p className="mt-2 text-sm text-zinc-600">Manage church staff and invite new team members.</p>
         </div>
         <InviteForm departments={(departments ?? []) as Department[]} />
@@ -99,7 +99,7 @@ export default async function TeamPage() {
                     {member.role === "deactivated" ? "Deactivated" : member.role || "unknown"}
                   </span>
                 </td>
-                <td className="px-6 py-4 text-sm text-zinc-700">{member.phone || "—"}</td>
+                <td className="px-6 py-4 text-sm text-zinc-700">{member.phone || "â€”"}</td>
                 <td className="px-6 py-4">
                   <TeamMemberActions member={member} departments={(departments ?? []) as Department[]} />
                 </td>
@@ -115,9 +115,9 @@ export default async function TeamPage() {
 function roleBadge(role: string | null | undefined) {
   switch (role) {
     case "admin":
-      return "bg-[#1F3A5F] text-white";
+      return "bg-[#252525] text-white";
     case "dept_head":
-      return "bg-[#B8860B] text-white";
+      return "bg-[#B65F4A] text-white";
     case "finance":
       return "bg-emerald-100 text-emerald-700";
     case "clerk":
@@ -128,3 +128,4 @@ function roleBadge(role: string | null | undefined) {
       return "bg-zinc-100 text-zinc-700";
   }
 }
+

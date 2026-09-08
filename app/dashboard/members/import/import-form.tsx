@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -166,12 +166,12 @@ export default function ImportForm({ departments }: ImportFormProps) {
     <div className="space-y-6">
       <div className="rounded-2xl border border-zinc-100 bg-white p-8 shadow-xl shadow-zinc-200/50">
         <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-50 p-6 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1F3A5F]/10 text-[#1F3A5F]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#252525]/10 text-[#252525]">
             <Upload size={24} />
           </div>
-          <h2 className="mt-4 text-xl font-semibold text-[#1F3A5F]">Import CSV file</h2>
+          <h2 className="mt-4 text-xl font-semibold text-[#252525]">Import CSV file</h2>
           <p className="mt-2 text-sm text-zinc-600">Upload a CSV containing member details. Expected columns: Full Name, Phone, Email, Status, Address, Date of Birth, Department.</p>
-          <label className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#1F3A5F] bg-white px-4 py-3 text-sm font-semibold text-[#1F3A5F] transition hover:bg-zinc-50">
+          <label className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#252525] bg-white px-4 py-3 text-sm font-semibold text-[#252525] transition hover:bg-zinc-50">
             <FileSpreadsheet size={16} />
             Choose CSV File
             <input type="file" accept=".csv" className="sr-only" onChange={handleFileChange} />
@@ -196,7 +196,7 @@ export default function ImportForm({ departments }: ImportFormProps) {
         {isParsing ? (
           <div className="mt-5 flex items-center justify-center gap-2 text-sm text-zinc-600">
             <Loader2 className="animate-spin" size={18} />
-            Parsing CSV file…
+            Parsing CSV fileâ€¦
           </div>
         ) : null}
       </div>
@@ -205,17 +205,17 @@ export default function ImportForm({ departments }: ImportFormProps) {
         <div className="rounded-2xl border border-zinc-100 bg-white p-8 shadow-xl shadow-zinc-200/50">
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-xl font-semibold text-[#1F3A5F]">Preview</h2>
-              <p className="mt-1 text-sm text-zinc-600">{parsedRows.length} rows found • {validRows.length} valid • {invalidRows.length} invalid</p>
+              <h2 className="text-xl font-semibold text-[#252525]">Preview</h2>
+              <p className="mt-1 text-sm text-zinc-600">{parsedRows.length} rows found â€¢ {validRows.length} valid â€¢ {invalidRows.length} invalid</p>
             </div>
             <button
               type="button"
               onClick={handleImport}
               disabled={isImporting || validRows.length === 0}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183149] disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
             >
               {isImporting ? <Loader2 className="animate-spin" size={18} /> : <ArrowRight size={18} />}
-              <span>{isImporting ? "Importing…" : `Import ${validRows.length} Members`}</span>
+              <span>{isImporting ? "Importingâ€¦" : `Import ${validRows.length} Members`}</span>
             </button>
           </div>
 
@@ -245,10 +245,10 @@ export default function ImportForm({ departments }: ImportFormProps) {
                 {validationResults.slice(0, 10).map((row) => (
                   <tr key={row.rowNumber} className="hover:bg-zinc-50">
                     <td className="px-4 py-3 text-zinc-700">{row.rowNumber}</td>
-                    <td className="px-4 py-3 text-zinc-900">{row.data.full_name || "—"}</td>
-                    <td className="px-4 py-3 text-zinc-700">{row.data.email || "—"}</td>
-                    <td className="px-4 py-3 text-zinc-700">{row.data.status || "—"}</td>
-                    <td className="px-4 py-3 text-zinc-700">{departments.find((department) => department.id === row.data.department_id)?.name || "—"}</td>
+                    <td className="px-4 py-3 text-zinc-900">{row.data.full_name || "â€”"}</td>
+                    <td className="px-4 py-3 text-zinc-700">{row.data.email || "â€”"}</td>
+                    <td className="px-4 py-3 text-zinc-700">{row.data.status || "â€”"}</td>
+                    <td className="px-4 py-3 text-zinc-700">{departments.find((department) => department.id === row.data.department_id)?.name || "â€”"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -259,3 +259,4 @@ export default function ImportForm({ departments }: ImportFormProps) {
     </div>
   );
 }
+

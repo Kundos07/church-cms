@@ -121,7 +121,7 @@ export default async function MembersPage({
           <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">
             {memberTypeFilter === "new_convert" ? "New Converts" : "Members"}
           </div>
-          <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">
+          <h1 className="mt-2 text-3xl font-semibold text-[#252525]">
             {memberTypeFilter === "new_convert" ? "New Converts" : "Member management"}
           </h1>
           <p className="mt-2 text-sm text-zinc-600">
@@ -133,19 +133,19 @@ export default async function MembersPage({
         <div className="flex items-center gap-3">
           <div className="rounded-2xl border border-zinc-100 bg-white px-4 py-3 shadow-sm text-sm text-zinc-600">
             <span className="block text-xs uppercase tracking-[0.16em] text-zinc-400">Total members</span>
-            <span className="mt-1 block text-2xl font-semibold text-[#1F3A5F]">{count}</span>
+            <span className="mt-1 block text-2xl font-semibold text-[#252525]">{count}</span>
           </div>
           <ExportButton members={members ?? []} />
           <Link
             href="/dashboard/members/import"
-            className="inline-flex items-center gap-2 rounded-xl border border-[#1F3A5F] bg-white px-4 py-3 text-sm font-semibold text-[#1F3A5F] transition hover:bg-zinc-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#252525] bg-white px-4 py-3 text-sm font-semibold text-[#252525] transition hover:bg-zinc-50"
           >
             <Upload size={16} />
             Import CSV
           </Link>
           <Link
             href="/dashboard/members/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183149]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c]"
           >
             <Plus size={16} />
             Add Member
@@ -155,14 +155,14 @@ export default async function MembersPage({
 
       {count === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-white p-10 text-center shadow-xl shadow-zinc-200/50">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1F3A5F]/10 text-[#1F3A5F]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#252525]/10 text-[#252525]">
             <Users size={28} />
           </div>
-          <h2 className="text-xl font-semibold text-[#1F3A5F]">No members yet</h2>
+          <h2 className="text-xl font-semibold text-[#252525]">No members yet</h2>
           <p className="mt-2 text-sm text-zinc-600">Add your first member to start tracking attendance, contact details, and ministry groups.</p>
           <Link
             href="/dashboard/members/new"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#B8860B] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#a57508]"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#B65F4A] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c]"
           >
             <Plus size={16} />
             Add your first member
@@ -186,13 +186,13 @@ export default async function MembersPage({
 
           {visibleMembers.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-zinc-200 bg-white p-10 text-center shadow-xl shadow-zinc-200/50">
-              <h2 className="text-xl font-semibold text-[#1F3A5F]">
+              <h2 className="text-xl font-semibold text-[#252525]">
                 {memberTypeFilter === "new_convert" ? "No new converts found" : "No flagged members found"}
               </h2>
               <p className="mt-2 text-sm text-zinc-600">
                 {memberTypeFilter ? (
                   <>
-                    <Link href="/dashboard/members" className="text-[#1F3A5F] underline">
+                    <Link href="/dashboard/members" className="text-[#252525] underline">
                       Clear the filter
                     </Link>{" "}
                     to see the full member list.

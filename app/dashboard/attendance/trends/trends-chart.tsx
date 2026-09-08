@@ -25,7 +25,7 @@ interface TrendsChartProps {
   departmentNames: string[];
 }
 
-const DEPARTMENT_COLORS = ["#1F3A5F", "#B8860B", "#0EA5E9", "#10B981", "#EF4444", "#8B5CF6", "#F59E0B"];
+const DEPARTMENT_COLORS = ["#252525", "#B65F4A", "#0EA5E9", "#10B981", "#EF4444", "#8B5CF6", "#F59E0B"];
 
 function formatDateLabel(dateStr: string) {
   const d = new Date(dateStr);
@@ -36,7 +36,7 @@ export default function TrendsChart({ overallData, departmentData, departmentNam
   if (overallData.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-zinc-200 bg-white p-10 text-center shadow-xl shadow-zinc-200/50">
-        <h2 className="text-xl font-semibold text-[#1F3A5F]">No attendance data yet</h2>
+        <h2 className="text-xl font-semibold text-[#252525]">No attendance data yet</h2>
         <p className="mt-2 text-sm text-zinc-600">Trends will appear here once attendance has been recorded for at least one service.</p>
       </div>
     );
@@ -48,7 +48,7 @@ export default function TrendsChart({ overallData, departmentData, departmentNam
   return (
     <div className="space-y-6">
       <div className="rounded-2xl border border-zinc-100 bg-white p-6 shadow-xl shadow-zinc-200/50">
-        <h2 className="mb-4 text-lg font-semibold text-[#1F3A5F]">Overall attendance</h2>
+        <h2 className="mb-4 text-lg font-semibold text-[#252525]">Overall attendance</h2>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={chartData}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
@@ -58,14 +58,14 @@ export default function TrendsChart({ overallData, departmentData, departmentNam
               contentStyle={{ borderRadius: 12, border: "1px solid #e4e4e7", fontSize: 13 }}
             />
             <Legend wrapperStyle={{ fontSize: 13 }} />
-            <Line type="monotone" dataKey="present" name="Present" stroke="#1F3A5F" strokeWidth={2.5} dot={{ r: 4 }} />
-            <Line type="monotone" dataKey="total" name="Total tracked" stroke="#B8860B" strokeWidth={2} strokeDasharray="4 4" dot={{ r: 3 }} />
+            <Line type="monotone" dataKey="present" name="Present" stroke="#252525" strokeWidth={2.5} dot={{ r: 4 }} />
+            <Line type="monotone" dataKey="total" name="Total tracked" stroke="#B65F4A" strokeWidth={2} strokeDasharray="4 4" dot={{ r: 3 }} />
           </LineChart>
         </ResponsiveContainer>
       </div>
 
       <div className="rounded-2xl border border-zinc-100 bg-white p-6 shadow-xl shadow-zinc-200/50">
-        <h2 className="mb-4 text-lg font-semibold text-[#1F3A5F]">Attendance by department</h2>
+        <h2 className="mb-4 text-lg font-semibold text-[#252525]">Attendance by department</h2>
         <ResponsiveContainer width="100%" height={320}>
           <BarChart data={deptChartData}>
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />

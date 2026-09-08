@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -63,7 +63,7 @@ export default function PrayerRequestForm() {
 
   return (
     <div className="rounded-2xl border border-zinc-100 bg-white p-6 shadow-xl shadow-zinc-200/50">
-      <h2 className="mb-4 text-lg font-semibold text-[#1F3A5F]">Submit a Prayer Request</h2>
+      <h2 className="mb-4 text-lg font-semibold text-[#252525]">Submit a Prayer Request</h2>
 
       <form className="space-y-4" onSubmit={handleSubmit}>
         {error ? (
@@ -93,7 +93,7 @@ export default function PrayerRequestForm() {
               onChange={(e) => setTitle(e.target.value)}
               required
               placeholder="What would you like prayer for?"
-              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             />
           </div>
         </div>
@@ -106,17 +106,17 @@ export default function PrayerRequestForm() {
             onChange={(e) => setDetails(e.target.value)}
             placeholder="Additional details (optional)"
             rows={3}
-            className="w-full rounded-2xl border border-zinc-200 px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+            className="w-full rounded-2xl border border-zinc-200 px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
           />
         </div>
 
         <button
           type="submit"
           disabled={isLoading}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183149] disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
         >
           {isLoading ? <Loader2 className="animate-spin" size={18} /> : <CheckCircle size={18} />}
-          <span>{isLoading ? "Submitting…" : "Submit Prayer Request"}</span>
+          <span>{isLoading ? "Submittingâ€¦" : "Submit Prayer Request"}</span>
         </button>
       </form>
     </div>

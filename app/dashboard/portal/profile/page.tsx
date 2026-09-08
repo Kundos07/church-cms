@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { User, Phone, Mail, MapPin, Calendar, Briefcase } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -63,7 +63,7 @@ export default async function MyProfilePage() {
     <div className="mx-auto max-w-2xl">
       <div className="mb-6">
         <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">My Portal</div>
-        <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">My Profile</h1>
+        <h1 className="mt-2 text-3xl font-semibold text-[#252525]">My Profile</h1>
         <p className="mt-2 text-sm text-zinc-600">Your information on file with the church.</p>
       </div>
 
@@ -76,13 +76,13 @@ export default async function MyProfilePage() {
               className="h-20 w-20 rounded-2xl object-cover border border-zinc-200"
             />
           ) : (
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#1F3A5F]/10 text-[#1F3A5F]">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#252525]/10 text-[#252525]">
               <User size={32} />
             </div>
           )}
           <div>
-            <h2 className="text-xl font-semibold text-[#1F3A5F]">{member.full_name}</h2>
-            <span className="mt-1 inline-flex rounded-full bg-[#1F3A5F]/10 px-3 py-1 text-xs font-semibold capitalize text-[#1F3A5F]">
+            <h2 className="text-xl font-semibold text-[#252525]">{member.full_name}</h2>
+            <span className="mt-1 inline-flex rounded-full bg-[#252525]/10 px-3 py-1 text-xs font-semibold capitalize text-[#252525]">
               {member.member_type ?? "member"}
             </span>
           </div>

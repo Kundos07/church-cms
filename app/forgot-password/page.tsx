@@ -37,13 +37,13 @@ export default function ForgotPasswordPage() {
     <div className={`${inter.className} min-h-screen bg-zinc-50 flex items-center justify-center p-6`}>
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl shadow-zinc-200/50 border border-zinc-100 p-8">
         <header className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-full bg-[#1F3A5F] flex items-center justify-center text-white">
+          <div className="w-10 h-10 rounded-full bg-[#252525] flex items-center justify-center text-white">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 3L3 7v7c0 5 9 7 9 7s9-2 9-7V7l-9-4z" fill="#B8860B" />
+              <path d="M12 3L3 7v7c0 5 9 7 9 7s9-2 9-7V7l-9-4z" fill="#B65F4A" />
             </svg>
           </div>
           <div>
-            <h1 className="text-lg font-semibold text-[#1F3A5F]">Church CMS</h1>
+            <h1 className="text-lg font-semibold text-[#252525]">KingdomOS</h1>
             <p className="text-sm text-zinc-500">Reset your password</p>
           </div>
         </header>
@@ -77,7 +77,7 @@ export default function ForgotPasswordPage() {
                 onChange={(event) => setEmail(event.target.value)}
                 required
                 placeholder="you@church.org"
-                className="mt-1 w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                className="mt-1 w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
               />
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function ForgotPasswordPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-[#1F3A5F] text-white rounded-xl py-3 font-semibold hover:bg-[#183149] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
+            className="w-full bg-[#252525] text-white rounded-xl py-3 font-semibold hover:bg-[#9c4d3c] transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
           >
             {isLoading ? <Loader2 className="animate-spin" size={16} /> : null}
             <span>{isLoading ? 'Sending…' : 'Send reset link'}</span>
@@ -93,7 +93,7 @@ export default function ForgotPasswordPage() {
         </form>
 
         <p className="mt-4 text-center text-sm text-zinc-500">
-          Remembered it? <a href="/login" className="text-[#B8860B] font-medium">Back to login</a>
+          Remembered it? <a href="/login" className="text-[#B65F4A] font-medium">Back to login</a>
         </p>
       </div>
     </div>

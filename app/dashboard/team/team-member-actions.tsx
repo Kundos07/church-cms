@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -158,7 +158,7 @@ export default function TeamMemberActions({ member, departments }: TeamMemberAct
             type="button"
             onClick={handleSave}
             disabled={isSubmitting || (role === 'dept_head' && !departmentId)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#1F3A5F] px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
+            className="inline-flex items-center gap-1 rounded-lg bg-[#252525] px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
           >
             <Check className="h-4 w-4" />
             {isSubmitting ? 'Saving...' : 'Save'}
@@ -217,7 +217,7 @@ export default function TeamMemberActions({ member, departments }: TeamMemberAct
           type="button"
           onClick={handleReactivate}
           disabled={isSubmitting}
-          className="inline-flex items-center gap-1 rounded-lg bg-[#1F3A5F] px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
+          className="inline-flex items-center gap-1 rounded-lg bg-[#252525] px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
         >
           <Check className="h-4 w-4" />
           {isSubmitting ? 'Reactivating...' : 'Reactivate'}
@@ -247,3 +247,4 @@ export default function TeamMemberActions({ member, departments }: TeamMemberAct
     </div>
   );
 }
+

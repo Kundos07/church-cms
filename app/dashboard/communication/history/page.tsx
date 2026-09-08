@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { Mail, Clock, Users } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -76,16 +76,16 @@ export default async function BroadcastHistoryPage() {
     <div className="mx-auto max-w-4xl">
       <div className="mb-6">
         <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Communication</div>
-        <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">Broadcast History</h1>
+        <h1 className="mt-2 text-3xl font-semibold text-[#252525]">Broadcast History</h1>
         <p className="mt-2 text-sm text-zinc-600">Past WhatsApp broadcasts sent from this church.</p>
       </div>
 
       {logList.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-white p-10 text-center shadow-xl shadow-zinc-200/50">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1F3A5F]/10 text-[#1F3A5F]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#252525]/10 text-[#252525]">
             <Mail size={28} />
           </div>
-          <h2 className="text-xl font-semibold text-[#1F3A5F]">No broadcasts sent yet</h2>
+          <h2 className="text-xl font-semibold text-[#252525]">No broadcasts sent yet</h2>
           <p className="mt-2 text-sm text-zinc-600">Sent messages will appear here once you send your first broadcast.</p>
         </div>
       ) : (

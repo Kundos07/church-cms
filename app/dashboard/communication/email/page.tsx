@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -123,7 +123,7 @@ export default function EmailBroadcastPage() {
   return (
     <div className="max-w-3xl mx-auto">
       <div className="mb-6 rounded-2xl bg-white p-6 shadow-xl shadow-zinc-200/50 border border-zinc-100">
-        <h1 className="text-3xl font-semibold text-[#1F3A5F]">Send Email</h1>
+        <h1 className="text-3xl font-semibold text-[#252525]">Send Email</h1>
         <p className="mt-2 text-sm text-zinc-600">Email groups of members by department, status, or flagged attendance.</p>
       </div>
 
@@ -156,7 +156,7 @@ export default function EmailBroadcastPage() {
                 onChange={(e) => setSubject(e.target.value)}
                 required
                 placeholder="Email subject"
-                className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-12 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-12 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
               />
             </div>
           </div>
@@ -174,7 +174,7 @@ export default function EmailBroadcastPage() {
                 required
                 placeholder="Write your email message here"
                 rows={8}
-                className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-12 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-12 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
               />
             </div>
             <div className="mt-2 text-xs text-zinc-500">{charCount} characters</div>
@@ -192,7 +192,7 @@ export default function EmailBroadcastPage() {
                   <select
                     value={selectedDepartment}
                     onChange={(e) => setSelectedDepartment(e.target.value)}
-                    className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                    className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
                   >
                     <option value="">All departments</option>
                     {departments.map((d) => (
@@ -211,7 +211,7 @@ export default function EmailBroadcastPage() {
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
-                    className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                    className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
                   >
                     <option value="">All statuses</option>
                     <option value="active">Active</option>
@@ -223,7 +223,7 @@ export default function EmailBroadcastPage() {
 
             <div className="mt-4">
               <label className="inline-flex items-center gap-2">
-                <input type="checkbox" checked={flaggedOnly} onChange={(e) => setFlaggedOnly(e.target.checked)} className="rounded text-[#B8860B]" />
+                <input type="checkbox" checked={flaggedOnly} onChange={(e) => setFlaggedOnly(e.target.checked)} className="rounded text-[#B65F4A]" />
                 <span className="text-sm text-zinc-700">Only send to flagged members (3+ missed services)</span>
               </label>
             </div>
@@ -235,7 +235,7 @@ export default function EmailBroadcastPage() {
                 type="button"
                 onClick={() => setShowReview(true)}
                 disabled={!subject.trim() || !message.trim()}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#B8860B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#a57508] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#B65F4A] px-4 py-3 text-sm font-semibold text-white hover:bg-[#9c4d3c] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Review & Send
               </button>
@@ -247,7 +247,7 @@ export default function EmailBroadcastPage() {
                 <div className="text-sm font-semibold text-zinc-900">{subject}</div>
                 <div className="mt-2 whitespace-pre-wrap text-sm text-zinc-900">{message}</div>
                 <div className="mt-3 text-xs text-zinc-500">
-                  <div>Department: {selectedDepartment ? (departments.find(d => d.id === selectedDepartment)?.name ?? "—") : "All departments"}</div>
+                  <div>Department: {selectedDepartment ? (departments.find(d => d.id === selectedDepartment)?.name ?? "â€”") : "All departments"}</div>
                   <div>Status: {status || "All statuses"}</div>
                   <div>Flagged only: {flaggedOnly ? "Yes" : "No"}</div>
                 </div>
@@ -267,10 +267,10 @@ export default function EmailBroadcastPage() {
                   type="button"
                   onClick={sendEmailBroadcast}
                   disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white hover:bg-[#183149] transition-colors disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white hover:bg-[#9c4d3c] transition-colors disabled:opacity-60"
                 >
                   {isSubmitting ? <Loader2 className="animate-spin" size={18} /> : <Mail size={18} />}
-                  <span>{isSubmitting ? "Sending…" : "Send Email"}</span>
+                  <span>{isSubmitting ? "Sendingâ€¦" : "Send Email"}</span>
                 </button>
               </div>
             </div>

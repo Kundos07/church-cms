@@ -44,7 +44,7 @@ export default function PortalAccess({ memberId, hasPortalAccess, hasEmail }: Po
 
   return (
     <div className="rounded-2xl border border-zinc-100 bg-white p-6 shadow-xl shadow-zinc-200/50">
-      <h2 className="text-lg font-semibold text-[#1F3A5F] mb-1">Portal Access</h2>
+      <h2 className="text-lg font-semibold text-[#252525] mb-1">Portal Access</h2>
       <p className="text-sm text-zinc-600 mb-4">Let this member log in to view their own attendance, giving, and submit prayer requests.</p>
 
       {error ? (
@@ -66,7 +66,7 @@ export default function PortalAccess({ memberId, hasPortalAccess, hasEmail }: Po
           type="button"
           onClick={handleInvite}
           disabled={isInviting}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183149] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
         >
           {isInviting ? <Loader2 className="animate-spin" size={18} /> : <Mail size={18} />}
           <span>{isInviting ? "Sending invite…" : "Invite to Portal"}</span>

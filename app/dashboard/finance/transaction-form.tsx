@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -93,7 +93,7 @@ export default function TransactionForm({ members }: TransactionFormProps) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183149]"
+        className="inline-flex items-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c]"
       >
         <Plus size={16} />
         Record Transaction
@@ -104,7 +104,7 @@ export default function TransactionForm({ members }: TransactionFormProps) {
   return (
     <div className="mb-6 rounded-2xl border border-zinc-100 bg-white p-6 shadow-xl shadow-zinc-200/50 w-full">
       <div className="mb-4 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-[#1F3A5F]">Record Transaction</h2>
+        <h2 className="text-lg font-semibold text-[#252525]">Record Transaction</h2>
         <button type="button" onClick={() => setIsOpen(false)} className="text-zinc-400 hover:text-zinc-600">
           <X size={18} />
         </button>
@@ -149,7 +149,7 @@ export default function TransactionForm({ members }: TransactionFormProps) {
             id="category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F] capitalize"
+            className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525] capitalize"
           >
             {categories.map((c) => (
               <option key={c} value={c} className="capitalize">{c.replace("_", " ")}</option>
@@ -171,8 +171,8 @@ export default function TransactionForm({ members }: TransactionFormProps) {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               required
-              placeholder="Amount (₦)"
-              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              placeholder="Amount (â‚¦)"
+              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             />
           </div>
         </div>
@@ -188,7 +188,7 @@ export default function TransactionForm({ members }: TransactionFormProps) {
                 id="member"
                 value={memberId}
                 onChange={(e) => setMemberId(e.target.value)}
-                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
               >
                 <option value="">Anonymous / not specified</option>
                 {members.map((m) => (
@@ -206,7 +206,7 @@ export default function TransactionForm({ members }: TransactionFormProps) {
               id="paymentMethod"
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value)}
-              className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             >
               <option value="cash">Cash</option>
               <option value="transfer">Bank Transfer</option>
@@ -227,7 +227,7 @@ export default function TransactionForm({ members }: TransactionFormProps) {
                 value={transactionDate}
                 onChange={(e) => setTransactionDate(e.target.value)}
                 required
-                className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+                className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
               />
             </div>
           </div>
@@ -245,7 +245,7 @@ export default function TransactionForm({ members }: TransactionFormProps) {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Notes (optional)"
               rows={2}
-              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 pl-10 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             />
           </div>
         </div>
@@ -253,10 +253,10 @@ export default function TransactionForm({ members }: TransactionFormProps) {
         <button
           type="submit"
           disabled={isLoading}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183149] disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
         >
           {isLoading ? <Loader2 className="animate-spin" size={18} /> : <CheckCircle size={18} />}
-          <span>{isLoading ? "Recording…" : "Record Transaction"}</span>
+          <span>{isLoading ? "Recordingâ€¦" : "Record Transaction"}</span>
         </button>
       </form>
     </div>

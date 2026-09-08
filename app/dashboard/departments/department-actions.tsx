@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -96,12 +96,12 @@ export default function DepartmentActions({
           type="text"
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         />
         <select
           value={leaderId}
           onChange={(event) => setLeaderId(event.target.value)}
-          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-[#252525]"
         >
           <option value="">No leader assigned</option>
           {teamMembers.map((member) => (
@@ -113,7 +113,7 @@ export default function DepartmentActions({
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F3A5F] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#252525] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
           >
             {isSaving ? <Loader2 className="animate-spin" size={14} /> : <CheckCircle size={14} />}
             Save

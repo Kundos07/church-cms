@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Download } from "lucide-react";
 
@@ -55,10 +55,11 @@ export default function ExportAttendanceButton({ attendanceRecords }: ExportAtte
     <button
       type="button"
       onClick={handleExport}
-      className="inline-flex items-center gap-2 rounded-xl border border-[#1F3A5F] bg-white px-4 py-3 text-sm font-semibold text-[#1F3A5F] transition hover:bg-zinc-50"
+      className="inline-flex items-center gap-2 rounded-xl border border-[#252525] bg-white px-4 py-3 text-sm font-semibold text-[#252525] transition hover:bg-zinc-50"
     >
       <Download size={16} />
       Export CSV
     </button>
   );
 }
+

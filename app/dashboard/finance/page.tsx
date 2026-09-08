@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+﻿import { redirect } from "next/navigation";
 import { DollarSign, TrendingUp, TrendingDown, Wallet } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import TransactionForm from "./transaction-form";
@@ -92,7 +92,7 @@ export default async function FinancePage({
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Finance</div>
-          <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">Giving & Expenses</h1>
+          <h1 className="mt-2 text-3xl font-semibold text-[#252525]">Giving & Expenses</h1>
           <p className="mt-2 text-sm text-zinc-600">Track church income and expenses.</p>
         </div>
         <TransactionForm members={members ?? []} />
@@ -104,21 +104,21 @@ export default async function FinancePage({
             <TrendingUp size={14} />
             Total Income
           </div>
-          <div className="mt-2 text-2xl font-semibold text-[#1F3A5F]">{formatCurrency(totalIncome)}</div>
+          <div className="mt-2 text-2xl font-semibold text-[#252525]">{formatCurrency(totalIncome)}</div>
         </div>
         <div className="rounded-2xl border border-zinc-100 bg-white p-5 shadow-xl shadow-zinc-200/50">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-red-600">
             <TrendingDown size={14} />
             Total Expenses
           </div>
-          <div className="mt-2 text-2xl font-semibold text-[#1F3A5F]">{formatCurrency(totalExpense)}</div>
+          <div className="mt-2 text-2xl font-semibold text-[#252525]">{formatCurrency(totalExpense)}</div>
         </div>
         <div className="rounded-2xl border border-zinc-100 bg-white p-5 shadow-xl shadow-zinc-200/50">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#B8860B]">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#B65F4A]">
             <Wallet size={14} />
             Net Balance
           </div>
-          <div className={`mt-2 text-2xl font-semibold ${netBalance >= 0 ? "text-[#1F3A5F]" : "text-red-600"}`}>
+          <div className={`mt-2 text-2xl font-semibold ${netBalance >= 0 ? "text-[#252525]" : "text-red-600"}`}>
             {formatCurrency(netBalance)}
           </div>
         </div>
@@ -129,7 +129,7 @@ export default async function FinancePage({
           href="/dashboard/finance"
           className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
             !typeFilter
-              ? "bg-[#1F3A5F] text-white"
+              ? "bg-[#252525] text-white"
               : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
           }`}
         >
@@ -159,10 +159,10 @@ export default async function FinancePage({
 
       {visibleTransactions.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 bg-white p-10 text-center shadow-xl shadow-zinc-200/50">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1F3A5F]/10 text-[#1F3A5F]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#252525]/10 text-[#252525]">
             <DollarSign size={28} />
           </div>
-          <h2 className="text-xl font-semibold text-[#1F3A5F]">No transactions yet</h2>
+          <h2 className="text-xl font-semibold text-[#252525]">No transactions yet</h2>
           <p className="mt-2 text-sm text-zinc-600">Record your first income or expense using the button above.</p>
         </div>
       ) : (
@@ -192,7 +192,7 @@ export default async function FinancePage({
                     </span>
                   </td>
                   <td className="px-6 py-4 text-sm text-zinc-700 capitalize">{t.category.replace("_", " ")}</td>
-                  <td className="px-6 py-4 text-sm text-zinc-700">{t.members?.full_name ?? "—"}</td>
+                  <td className="px-6 py-4 text-sm text-zinc-700">{t.members?.full_name ?? "â€”"}</td>
                   <td className={`px-6 py-4 text-sm font-semibold ${t.transaction_type === "income" ? "text-emerald-700" : "text-red-700"}`}>
                     {t.transaction_type === "income" ? "+" : "-"}{formatCurrency(Number(t.amount))}
                   </td>

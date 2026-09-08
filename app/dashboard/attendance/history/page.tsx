@@ -82,12 +82,12 @@ export default async function AttendanceHistoryPage({
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Attendance</div>
-          <h1 className="mt-2 text-3xl font-semibold text-[#1F3A5F]">Attendance History</h1>
+          <h1 className="mt-2 text-3xl font-semibold text-[#252525]">Attendance History</h1>
           <p className="mt-2 text-sm text-zinc-600">Review attendance records by department and service date.</p>
         </div>
         <Link
           href="/dashboard/attendance"
-          className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-[#1F3A5F] shadow-sm transition hover:bg-zinc-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-[#252525] shadow-sm transition hover:bg-zinc-50"
         >
           <History size={16} />
           Take Attendance
@@ -102,7 +102,7 @@ export default async function AttendanceHistoryPage({
               id="department"
               name="department"
               defaultValue={departmentFilter}
-              className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             >
               <option value="">All departments</option>
               {(departments ?? []).map((department: Department) => (
@@ -120,13 +120,13 @@ export default async function AttendanceHistoryPage({
               name="date"
               type="date"
               defaultValue={dateFilter}
-              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#1F3A5F]"
+              className="w-full rounded-2xl border border-zinc-200 px-4 py-3 text-sm text-zinc-900 outline-none focus:ring-2 focus:ring-[#252525]"
             />
           </div>
 
           <button
             type="submit"
-            className="inline-flex items-center justify-center rounded-xl bg-[#1F3A5F] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#183149]"
+            className="inline-flex items-center justify-center rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c]"
           >
             Apply Filters
           </button>
@@ -142,11 +142,11 @@ export default async function AttendanceHistoryPage({
 
       {attendanceRecords.length === 0 ? (
         <div className="rounded-3xl border border-dashed border-zinc-200 bg-white p-10 text-center shadow-xl shadow-zinc-200/50">
-          <h2 className="text-xl font-semibold text-[#1F3A5F]">No attendance records found</h2>
+          <h2 className="text-xl font-semibold text-[#252525]">No attendance records found</h2>
           <p className="mt-2 text-sm text-zinc-600">Start by taking attendance for a department.</p>
           <Link
             href="/dashboard/attendance"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#B8860B] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#a57508]"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#B65F4A] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c]"
           >
             <History size={16} />
             Go to attendance
