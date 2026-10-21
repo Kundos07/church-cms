@@ -99,7 +99,7 @@ export default async function TeamPage() {
                     {member.role === "deactivated" ? "Deactivated" : member.role || "unknown"}
                   </span>
                 </td>
-                <td className="px-6 py-4 text-sm text-zinc-700">{member.phone || "â€”"}</td>
+                <td className="px-6 py-4 text-sm text-zinc-700">{member.phone || "—"}</td>
                 <td className="px-6 py-4">
                   <TeamMemberActions member={member} departments={(departments ?? []) as Department[]} />
                 </td>
@@ -128,4 +128,3 @@ function roleBadge(role: string | null | undefined) {
       return "bg-zinc-100 text-zinc-700";
   }
 }
-

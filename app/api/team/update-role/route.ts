@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { normalizePhone } from '@/lib/phone';
 
 export async function POST(request: Request) {
   try {
-    const { profileId, role, departmentId } = await request.json();
+    const { profileId, role, departmentId, fullName, phone } = await request.json();
 
     if (!profileId || !role) {
       return NextResponse.json({ error: 'Profile ID and role are required.' }, { status: 400 });
@@ -58,9 +59,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'You cannot change your own role.' }, { status: 400 });
     }
 
+    const updates: Record<string, unknown> = { role };
+
+    if (typeof fullName === 'string') {
+      updates.full_name = fullName.trim() || null;
+    }
+
+    if (typeof phone === 'string') {
+      if (phone.trim() === '') {
+        updates.phone = null;
+      } else {
+        const normalized = normalizePhone(phone);
+        if (!normalized) {
+          return NextResponse.json({ error: 'Enter a valid phone number, e.g. 08012345678.' }, { status: 400 });
+        }
+        updates.phone = normalized;
+      }
+    }
+
     const { error: updateError } = await adminClient
       .from('profiles')
-      .update({ role })
+      .update(updates)
       .eq('id', profileId);
 
     if (updateError) {

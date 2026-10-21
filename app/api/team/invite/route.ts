@@ -1,10 +1,19 @@
 import { NextResponse } from 'next/server';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { normalizePhone } from '@/lib/phone';
 
 export async function POST(request: Request) {
   try {
-    const { email, role, departmentId } = await request.json();
+    const { email, role, departmentId, fullName, phone } = await request.json();
+
+    let normalizedPhone: string | null = null;
+    if (phone && String(phone).trim() !== '') {
+      normalizedPhone = normalizePhone(String(phone));
+      if (!normalizedPhone) {
+        return NextResponse.json({ error: 'Enter a valid phone number, e.g. 08012345678.' }, { status: 400 });
+      }
+    }
 
     if (!email || !role) {
       return NextResponse.json({ error: 'Email and role are required.' }, { status: 400 });
@@ -57,12 +66,9 @@ export async function POST(request: Request) {
       id: newUserId,
       church_id: churchId,
       role,
-      full_name: null,
+      full_name: fullName && String(fullName).trim() ? String(fullName).trim() : null,
+      phone: normalizedPhone,
     };
-
-    if (departmentId) {
-      profilePayload.department_id = departmentId;
-    }
 
     const { error: insertProfileError } = await adminClient.from('profiles').insert([profilePayload]);
 
