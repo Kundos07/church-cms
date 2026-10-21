@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { normalizePhone } from "@/lib/phone";
 
 export async function GET(request: Request) {
   try {
@@ -44,7 +45,8 @@ export async function GET(request: Request) {
     const failed: string[] = [];
 
     for (const person of celebrations) {
-      if (!person.phone) continue;
+      const phone = normalizePhone(person.phone);
+      if (phone === null) continue;
 
       const message =
         person.occasion === "birthday"
@@ -54,7 +56,7 @@ export async function GET(request: Request) {
       try {
         const params = new URLSearchParams();
         params.append("From", `whatsapp:${whatsappFromNumber}`);
-        params.append("To", `whatsapp:${person.phone}`);
+        params.append("To", `whatsapp:${phone}`);
         params.append("Body", message);
 
         const res = await fetch(twilioUrl, {
@@ -69,10 +71,10 @@ export async function GET(request: Request) {
         if (res.ok) {
           sentCount += 1;
         } else {
-          failed.push(person.phone);
+          failed.push(phone);
         }
       } catch {
-        failed.push(person.phone);
+        failed.push(phone);
       }
     }
 

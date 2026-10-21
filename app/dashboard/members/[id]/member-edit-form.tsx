@@ -4,6 +4,7 @@ import { useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { User, Phone, Mail, Calendar as CalendarIcon, MapPin, CheckCircle, AlertCircle, Loader2, Trash2, Users, Heart } from "lucide-react";
 import { supabaseBrowserClient } from "@/lib/supabase/client";
+import { normalizePhone } from "@/lib/phone";
 import PortalAccess from "./portal-access";
 
 interface Department {
@@ -83,6 +84,11 @@ export default function MemberEditForm({ member, departments, hasPortalAccess, m
     event.preventDefault();
     setError(null);
     setSuccessMessage(null);
+    const normalizedPhone = normalizePhone(phone);
+    if (phone.trim() && normalizedPhone === null) {
+      setError("Enter a valid phone number, e.g. 08012345678 or +2348012345678.");
+      return;
+    }
     setIsLoading(true);
 
     try {
@@ -112,7 +118,7 @@ export default function MemberEditForm({ member, departments, hasPortalAccess, m
         .from("members")
         .update({
           full_name: fullName,
-          phone: phone || null,
+          phone: normalizedPhone,
           email: email || null,
           date_of_birth: dob || null,
           address: address || null,

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { normalizePhone } from "@/lib/phone";
 
 type SmsBody = {
   message: string;
@@ -97,9 +98,10 @@ export async function POST(request: Request) {
       }
     }
 
-    const recipients = filteredMembers
-      .filter((m) => m.phone && String(m.phone).trim() !== "")
-      .map((m) => ({ phone: m.phone, name: m.full_name }));
+    const recipients = filteredMembers.flatMap((m) => {
+      const phone = normalizePhone(m.phone);
+      return phone ? [{ phone, name: m.full_name }] : [];
+    });
 
     if (recipients.length === 0) {
       return NextResponse.json({ error: "No members with a phone number match the selected filters" }, { status: 400 });

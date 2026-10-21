@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Inter } from "next/font/google";
 import { User, Phone, Mail, Calendar as CalendarIcon, MapPin, CheckCircle, AlertCircle, Loader2, Users, Heart } from "lucide-react";
 import { supabaseBrowserClient } from "@/lib/supabase/client";
+import { normalizePhone } from "@/lib/phone";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -37,6 +38,11 @@ export default function MemberForm({ departments }: MemberFormProps) {
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+    const normalizedPhone = normalizePhone(phone);
+    if (phone.trim() && normalizedPhone === null) {
+      setError("Enter a valid phone number, e.g. 08012345678 or +2348012345678.");
+      return;
+    }
     setIsLoading(true);
 
     try {
@@ -65,7 +71,7 @@ export default function MemberForm({ departments }: MemberFormProps) {
       const { error: insertError } = await supabaseBrowserClient.from("members").insert([
         {
           full_name: fullName,
-          phone: phone || null,
+          phone: normalizedPhone,
           email: email || null,
           date_of_birth: dob || null,
           address: address || null,
