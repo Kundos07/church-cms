@@ -54,15 +54,15 @@ export default async function Page() {
     return (
       <section className="mx-auto max-w-3xl">
         <div className="rounded-2xl border border-zinc-100 bg-white p-8 shadow">
-          <h2 className="text-xl font-semibold text-[#252525]">Welcome to {churchName}</h2>
+          <h2 className="text-xl font-semibold text-ink">Welcome to {churchName}</h2>
           <p className="mt-1 text-sm text-zinc-600">{memberName}</p>
           <div className="mt-6 rounded-2xl border border-dashed border-zinc-200 bg-white/50 p-6 text-center">
-            <h3 className="text-lg font-semibold text-[#252525]">Member portal coming soon</h3>
+            <h3 className="text-lg font-semibold text-ink">Member portal coming soon</h3>
             <p className="mt-2 text-sm text-zinc-600">This area will contain your member tools and profile.</p>
           </div>
           {myCelebration ? (
             <div className="mt-4 rounded-2xl border border-[#B65F4A]/30 bg-[#B65F4A]/5 p-4 text-center">
-              <p className="text-sm font-semibold text-[#B65F4A]">
+              <p className="text-sm font-semibold text-brand">
                 🎉 Your {myCelebration.occasion} is coming up on{" "}
                 {new Date(myCelebration.celebration_date + "T00:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric" })}!
               </p>
@@ -76,7 +76,7 @@ export default async function Page() {
   if (role === "clerk") {
     return (
       <section className="rounded-2xl border border-zinc-100 bg-white p-8 shadow">
-        <h2 className="text-xl font-semibold text-[#252525]">
+        <h2 className="text-xl font-semibold text-ink">
           Ready to take attendance or add a new member?
         </h2>
         <p className="mt-2 text-sm text-zinc-600">
@@ -91,7 +91,7 @@ export default async function Page() {
           </Link>
           <Link
             href="/dashboard/members/new"
-            className="rounded-xl border border-zinc-200 px-4 py-2 text-sm font-medium text-[#252525] transition hover:bg-zinc-50"
+            className="rounded-xl border border-zinc-200 px-4 py-2 text-sm font-medium text-ink transition hover:bg-zinc-50"
           >
             Add New Member
           </Link>
@@ -105,7 +105,7 @@ export default async function Page() {
       <section className="mx-auto max-w-3xl rounded-2xl border border-zinc-100 bg-white p-8 shadow">
         <div>
           <div className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-500">Finance</div>
-          <h2 className="mt-2 text-3xl font-semibold text-[#252525]">Welcome back</h2>
+          <h2 className="mt-2 text-3xl font-semibold text-ink">Welcome back</h2>
           <p className="mt-2 text-sm text-zinc-600">Access your finance dashboard and manage church giving and expenses.</p>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -273,41 +273,49 @@ export default async function Page() {
   return (
     <div className="space-y-6">
       <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
+        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-teal bg-white p-6 shadow">
           <div className="flex items-center justify-between">
             <div className="text-sm text-zinc-500">Total Members</div>
-            <Users className="text-[#252525]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-soft text-teal-deep">
+              <Users />
+            </div>
           </div>
           <div className="mt-4 text-2xl font-semibold">{memberCount.toLocaleString()}</div>
         </div>
 
-        <div className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
+        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-sage bg-white p-6 shadow">
           <div className="flex items-center justify-between">
             <div className="text-sm text-zinc-500">This Week&apos;s Attendance</div>
-            <Calendar className="text-[#252525]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sage-soft text-sage-deep">
+              <Calendar />
+            </div>
           </div>
           <div className="mt-4 text-2xl font-semibold">{thisWeekAttendance.toLocaleString()}</div>
         </div>
 
-        <div className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
+        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-plum bg-white p-6 shadow">
           <div className="flex items-center justify-between">
             <div className="text-sm text-zinc-500">Active Departments</div>
-            <Layers className="text-[#252525]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-plum-soft text-plum-deep">
+              <Layers />
+            </div>
           </div>
           <div className="mt-4 text-2xl font-semibold">{(departmentCount ?? 0).toLocaleString()}</div>
         </div>
 
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 shadow">
+        <div className="rounded-2xl border border-brand-soft border-t-2 border-t-brand bg-brand-soft p-6 shadow">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-sm text-amber-700">Attendance Follow-up</div>
-              <div className="text-xs text-amber-600/80">3+ consecutive absences</div>
+              <div className="text-sm text-brand-dark">Attendance Follow-up</div>
+              <div className="text-xs text-brand-dark/80">3+ consecutive absences</div>
             </div>
-            <AlertTriangle className="text-[#B65F4A]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-dark">
+              <AlertTriangle />
+            </div>
           </div>
           <Link
             href="/dashboard/members?flagged=true"
-            className="mt-4 block text-2xl font-semibold text-[#9c4d3c] hover:underline"
+            className="mt-4 block text-2xl font-semibold text-brand-dark hover:underline"
           >
             {needsFollowUpCount.toLocaleString()}
           </Link>
@@ -321,53 +329,59 @@ export default async function Page() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/dashboard/communication/sms"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c]"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
           >
             <MessageSquare size={16} />
             Send SMS
           </Link>
           <Link
             href="/dashboard/members/new"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-[#252525] transition hover:bg-zinc-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:bg-zinc-50"
           >
-            <UserPlus size={16} />
+            <UserPlus size={16} className="text-teal" />
             Add Member
           </Link>
           <Link
             href="/dashboard/events"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-[#252525] transition hover:bg-zinc-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:bg-zinc-50"
           >
-            <CalendarPlus size={16} />
+            <CalendarPlus size={16} className="text-amber" />
             Add Event
           </Link>
         </div>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
+        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-amber bg-white p-6 shadow">
           <div className="flex items-center justify-between">
             <div className="text-sm text-zinc-500">This Month&apos;s Giving</div>
-            <DollarSign className="text-emerald-600" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-soft text-amber-deep">
+              <DollarSign />
+            </div>
           </div>
-          <Link href="/dashboard/finance" className="mt-4 block text-2xl font-semibold text-[#252525] hover:underline">
+          <Link href="/dashboard/finance" className="mt-4 block text-2xl font-semibold text-ink hover:underline">
             {formatCurrency(monthlyGivingTotal)}
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
+        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-brand bg-white p-6 shadow">
           <div className="flex items-center justify-between">
             <div className="text-sm text-zinc-500">Open Pastoral Care</div>
-            <HeartHandshake className="text-[#B65F4A]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-dark">
+              <HeartHandshake />
+            </div>
           </div>
-          <Link href="/dashboard/care" className="mt-4 block text-2xl font-semibold text-[#252525] hover:underline">
+          <Link href="/dashboard/care" className="mt-4 block text-2xl font-semibold text-ink hover:underline">
             {(openCareCount ?? 0).toLocaleString()}
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
+        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-teal bg-white p-6 shadow">
           <div className="mb-2 flex items-center justify-between">
             <div className="text-sm text-zinc-500">Attendance Trend</div>
-            <TrendingUp className="text-[#252525]" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-soft text-teal-deep">
+              <TrendingUp />
+            </div>
           </div>
           <DashboardSparkline data={sparklineData} />
         </div>
@@ -375,8 +389,11 @@ export default async function Page() {
 
       <section className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">Upcoming Events</h3>
-          <Link href="/dashboard/events" className="text-xs font-semibold text-[#252525] hover:underline">
+          <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">
+            <span aria-hidden="true" className="h-4 w-1 rounded-full bg-amber" />
+            Upcoming Events
+          </h3>
+          <Link href="/dashboard/events" className="text-xs font-semibold text-ink hover:underline">
             View all
           </Link>
         </div>
@@ -387,7 +404,7 @@ export default async function Page() {
             {upcomingEvents.map((event: UpcomingEvent) => (
               <div key={event.id} className="flex items-center justify-between rounded-xl border border-zinc-100 px-4 py-3">
                 <span className="text-sm font-medium text-zinc-900">{event.title}</span>
-                <span className="text-xs text-zinc-500">{formatEventDate(event.event_date)}</span>
+                <span className="rounded-full bg-amber-soft px-2 py-1 text-xs font-semibold text-amber-deep">{formatEventDate(event.event_date)}</span>
               </div>
             ))}
           </div>
@@ -395,7 +412,8 @@ export default async function Page() {
       </section>
       
       <section className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
-        <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">
+        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">
+          <span aria-hidden="true" className="h-4 w-1 rounded-full bg-brand" />
           Birthdays & Anniversaries (Next 7 Days)
         </h3>
         {(!upcomingCelebrations || upcomingCelebrations.length === 0) ? (
@@ -406,7 +424,7 @@ export default async function Page() {
               <div key={`${c.member_id}-${c.occasion}`} className="flex items-center justify-between rounded-xl border border-zinc-100 px-4 py-3">
                 <span className="text-sm font-medium text-zinc-900">
                   {c.full_name}
-                  <span className="ml-2 rounded-full bg-[#B65F4A]/10 px-2 py-0.5 text-xs font-semibold capitalize text-[#B65F4A]">
+                  <span className="ml-2 rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold capitalize text-brand-dark">
                     {c.occasion}
                   </span>
                 </span>
@@ -420,7 +438,10 @@ export default async function Page() {
       </section>
 
       <section className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
-        <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">Member Demographics</h3>
+        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">
+          <span aria-hidden="true" className="h-4 w-1 rounded-full bg-plum" />
+          Member Demographics
+        </h3>
         <DemographicsCharts
           genderData={genderChartData}
           maritalData={maritalChartData}

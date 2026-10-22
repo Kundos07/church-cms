@@ -13,8 +13,8 @@ interface DemographicsChartsProps {
   ageData: ChartDatum[];
 }
 
-const GENDER_COLORS = ["#252525", "#B65F4A", "#94a3b8"];
-const MARITAL_COLORS = ["#252525", "#B65F4A", "#0EA5E9", "#10B981", "#94a3b8"];
+const DEMOGRAPHICS_COLORS = ["#2F7F79", "#B65F4A", "#D9A441", "#6B8F71", "#7A5C8E"];
+const UNSPECIFIED_COLOR = "#94a3b8";
 
 export default function DemographicsCharts({ genderData, maritalData, ageData }: DemographicsChartsProps) {
   const hasAnyData = genderData.length > 0 || maritalData.length > 0 || ageData.length > 0;
@@ -33,8 +33,8 @@ export default function DemographicsCharts({ genderData, maritalData, ageData }:
           <ResponsiveContainer width="100%" height={180}>
             <PieChart>
               <Pie data={genderData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={60} label>
-                {genderData.map((_, i) => (
-                  <Cell key={i} fill={GENDER_COLORS[i % GENDER_COLORS.length]} />
+                {genderData.map((datum, i) => (
+                  <Cell key={i} fill={datum.name === "Not specified" ? UNSPECIFIED_COLOR : DEMOGRAPHICS_COLORS[i % DEMOGRAPHICS_COLORS.length]} />
                 ))}
               </Pie>
               <Tooltip />
@@ -52,8 +52,8 @@ export default function DemographicsCharts({ genderData, maritalData, ageData }:
           <ResponsiveContainer width="100%" height={180}>
             <PieChart>
               <Pie data={maritalData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={60} label>
-                {maritalData.map((_, i) => (
-                  <Cell key={i} fill={MARITAL_COLORS[i % MARITAL_COLORS.length]} />
+                {maritalData.map((datum, i) => (
+                  <Cell key={i} fill={datum.name === "Not specified" ? UNSPECIFIED_COLOR : DEMOGRAPHICS_COLORS[i % DEMOGRAPHICS_COLORS.length]} />
                 ))}
               </Pie>
               <Tooltip />
@@ -82,4 +82,3 @@ export default function DemographicsCharts({ genderData, maritalData, ageData }:
     </div>
   );
 }
-

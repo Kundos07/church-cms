@@ -22,6 +22,7 @@ import {
   DollarSign,
   HeartHandshake,
   Settings,
+  Zap,
 } from "lucide-react";
 
 type NavLink = {
@@ -30,6 +31,7 @@ type NavLink = {
   icon: any;
   roles: string[];
   comingSoon?: boolean;
+  exact?: boolean;
 };
 
 type NavGroup = {
@@ -71,10 +73,11 @@ const communicationGroup: NavGroup = {
   icon: Mail,
   roles: ["admin"],
   links: [
-    { label: "WhatsApp Broadcast", href: "/dashboard/communication", icon: Mail, roles: ["admin"] },
-    { label: "Broadcast History", href: "/dashboard/communication/history", icon: History, roles: ["admin"] },
+    { label: "WhatsApp Broadcast", href: "/dashboard/communication", icon: Mail, roles: ["admin"], exact: true },
     { label: "Email", href: "/dashboard/communication/email", icon: Mailbox, roles: ["admin"] },
     { label: "SMS", href: "/dashboard/communication/sms", icon: MessageSquare, roles: ["admin"] },
+    { label: "Broadcast History", href: "/dashboard/communication/history", icon: History, roles: ["admin"] },
+    { label: "Messaging Units", href: "/dashboard/communication/units", icon: Zap, roles: ["admin"] },
   ],
 };
 
@@ -82,7 +85,13 @@ const groups: NavGroup[] = [attendanceGroup, peopleGroup, communicationGroup];
 
 const teamItem: NavLink = { label: "Team", href: "/dashboard/team", icon: Users, roles: ["admin"] };
 const financeItem: NavLink = { label: "Finance", href: "/dashboard/finance", icon: Wallet, roles: ["admin", "finance"] };
-const settingsItem: NavLink = { label: "Settings", href: "/dashboard/settings", icon: Settings, roles: ["admin"] };
+const settingsItem: NavLink = { label: "Settings", href: "/dashboard/settings", icon: Settings, roles: ["admin"], exact: true };
+const settingsGroup: NavGroup = {
+  label: "Settings",
+  icon: Settings,
+  roles: ["admin"],
+  links: [settingsItem, teamItem],
+};
 const careItem: NavLink = { label: "Pastoral Care", href: "/dashboard/care", icon: HeartHandshake, roles: ["admin"] };
 const eventsItem: NavLink = {
   label: "Events",
@@ -102,15 +111,16 @@ const memberPortalItems: NavLink[] = [
 export default function SidebarNav({ role }: { role: string }) {
   const pathname = usePathname();
 
-  function isLinkActive(href: string) {
-    const hrefPath = href.split("?")[0];
+  function isLinkActive(item: NavLink) {
+    const hrefPath = item.href.split("?")[0];
     if (hrefPath === "/dashboard") return pathname === "/dashboard";
+    if (item.exact) return pathname === hrefPath;
     return pathname === hrefPath || pathname?.startsWith(hrefPath + "/");
   }
 
   // Determine which group should start open: whichever contains the active route
-  const defaultOpenGroup = groups.find((group) =>
-    group.links.some((link) => !link.comingSoon && isLinkActive(link.href))
+  const defaultOpenGroup = [...groups, settingsGroup].find((group) =>
+    group.links.some((link) => !link.comingSoon && isLinkActive(link))
   )?.label;
 
   const [openGroup, setOpenGroup] = useState<string | undefined>(defaultOpenGroup);
@@ -137,7 +147,7 @@ export default function SidebarNav({ role }: { role: string }) {
       );
     }
 
-    const active = isLinkActive(item.href);
+    const active = isLinkActive(item);
 
     return (
       <Link
@@ -162,7 +172,7 @@ export default function SidebarNav({ role }: { role: string }) {
     if (visibleLinks.length === 0) return null;
 
     const isOpen = openGroup === group.label;
-    const hasActiveChild = visibleLinks.some((link) => !link.comingSoon && isLinkActive(link.href));
+    const hasActiveChild = visibleLinks.some((link) => !link.comingSoon && isLinkActive(link));
 
     return (
       <div key={group.label}>
@@ -238,7 +248,7 @@ export default function SidebarNav({ role }: { role: string }) {
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-colors ${
-                  isLinkActive(item.href)
+                  isLinkActive(item)
                     ? "bg-white text-[#252525] shadow-sm"
                     : "text-white/80 hover:bg-white/[0.06] hover:text-white"
                 }`}
@@ -254,10 +264,9 @@ export default function SidebarNav({ role }: { role: string }) {
 
       {role === "admin" ? (
         <div className="mt-1 border-t border-white/10 pt-2">
-          {renderLink(teamItem)}
           {renderLink(financeItem)}
-          {renderLink(settingsItem)}
           {renderLink(careItem)}
+          {renderGroup(settingsGroup)}
         </div>
       ) : null}
       {role === "clerk" ? renderLink(clerkAddMember) : null}

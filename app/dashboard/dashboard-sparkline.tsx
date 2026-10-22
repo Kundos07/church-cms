@@ -16,7 +16,7 @@ export default function DashboardSparkline({ data }: { data: SparklinePoint[] })
     <div className="mt-2 h-16">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data}>
-          <Line type="monotone" dataKey="present" stroke="#252525" strokeWidth={2} dot={false} />
+          <Line type="monotone" dataKey="present" stroke="#2F7F79" strokeWidth={2} dot={false} />
         </LineChart>
       </ResponsiveContainer>
     </div>

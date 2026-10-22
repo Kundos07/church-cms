@@ -30,7 +30,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   const churchLogoUrl = churchData?.logo_url ?? null;
 
   return (
-    <div className={`${inter.className} min-h-screen bg-zinc-50`}>
+    <div className={`${inter.className} min-h-screen bg-canvas`}>
       <div className="relative flex">
         <MobileSidebarWrapper role={profile.role} churchName={churchName} logoUrl={churchLogoUrl} />
 
@@ -39,7 +39,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
             <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">Welcome</p>
-                <h1 className="text-2xl font-semibold text-[#252525]">{churchName}</h1>
+                <h1 className="text-2xl font-semibold text-ink">{churchName}</h1>
                 <p className="text-sm text-zinc-500">
                   {profile.full_name} Â· <span className="capitalize">{profile.role}</span>
                 </p>

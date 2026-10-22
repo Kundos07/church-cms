@@ -45,13 +45,13 @@ export default function MobileSidebarWrapper({ role, churchName, logoUrl }: Mobi
             <Link
               href="/dashboard"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 text-lg font-semibold text-white"
+              className="flex min-w-0 flex-1 items-center gap-3 text-base font-semibold text-white"
             >
               {logoUrl ? (
                 <img
                   src={logoUrl}
                   alt={churchName ?? "Church logo"}
-                  className="h-10 w-10 rounded-2xl object-cover"
+                  className="h-10 w-10 shrink-0 rounded-2xl object-cover"
                 />
               ) : (
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#B65F4A]">

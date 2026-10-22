@@ -1,9 +1,12 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { normalizePhone } from "@/lib/phone";
+import { getUnitsPerRecipient, reserveUnits, refundUnits } from "@/lib/units";
 
 type SmsBody = {
   message: string;
+  dryRun?: boolean;
   filters?: {
     department_id?: string;
     status?: string;
@@ -115,6 +118,35 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "SMS is not configured on the server." }, { status: 500 });
     }
 
+    const unitsPerRecipient = await getUnitsPerRecipient("sms", body.message);
+    const totalUnits = unitsPerRecipient * recipients.length;
+
+    if (body.dryRun) {
+      const adminClient = createSupabaseAdminClient();
+      let balance = 0;
+      if (adminClient) {
+        const { data: wallet } = await adminClient
+          .from("church_wallets")
+          .select("balance")
+          .eq("church_id", churchId)
+          .maybeSingle();
+        balance = wallet?.balance ?? 0;
+      }
+      return NextResponse.json({
+        dryRun: true,
+        recipientCount: recipients.length,
+        unitsPerRecipient,
+        totalUnits,
+        balance,
+        canSend: balance >= totalUnits,
+      });
+    }
+
+    const reservation = await reserveUnits(churchId, "sms", totalUnits, `Broadcast to ${recipients.length} recipients`);
+    if (!reservation.ok) {
+      return NextResponse.json({ error: reservation.error }, { status: reservation.status });
+    }
+
     const basicAuth = Buffer.from(`${accountSid}:${authToken}`).toString("base64");
     const twilioUrl = `https://api.twilio.com/2010-04-01/Accounts/${accountSid}/Messages.json`;
 
@@ -151,6 +183,13 @@ export async function POST(request: Request) {
       
     }
 
+    const failedUnits = failedRecipients.length * unitsPerRecipient;
+    await refundUnits(churchId, "sms", failedUnits, `Refund for ${failedRecipients.length} failed messages`);
+
+    if (sentCount === 0) {
+      return NextResponse.json({ error: "Failed to send to any recipients." }, { status: 500 });
+    }
+
     const { error: logError } = await supabase.from("communication_log").insert([
       {
         church_id: churchId,
@@ -169,6 +208,7 @@ export async function POST(request: Request) {
       success: true,
       recipientCount: sentCount,
       failedCount: failedRecipients.length,
+      unitsUsed: sentCount * unitsPerRecipient,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown server error";

@@ -8,6 +8,23 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: #252525;
+  --color-brand: #B65F4A;
+  --color-brand-dark: #9C4D3C;
+  --color-brand-soft: #F6E6E1;
+  --color-canvas: #F8F6F2;
+  --color-teal: #2F7F79;
+  --color-teal-soft: #E4F0EE;
+  --color-teal-deep: #1F5F5A;
+  --color-sage: #6B8F71;
+  --color-sage-soft: #E6EEE7;
+  --color-sage-deep: #476B4D;
+  --color-amber: #D9A441;
+  --color-amber-soft: #F8EDD3;
+  --color-amber-deep: #8A6516;
+  --color-plum: #7A5C8E;
+  --color-plum-soft: #EEE7F2;
+  --color-plum-deep: #5A4170;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
