@@ -258,9 +258,10 @@ export default function SidebarNav({ role }: { role: string }) {
               </Link>
             ))}
 
-      {groups.slice(0, 1).map(renderGroup)}
+      {renderGroup(peopleGroup)}
+      {renderGroup(attendanceGroup)}
       {eventsItem.roles.includes(role) ? renderLink(eventsItem) : null}
-      {groups.slice(1).map(renderGroup)}
+      {renderGroup(communicationGroup)}
 
       {role === "admin" ? (
         <div className="mt-1 border-t border-white/10 pt-2">
