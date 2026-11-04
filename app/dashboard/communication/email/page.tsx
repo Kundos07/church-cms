@@ -247,7 +247,7 @@ export default function EmailBroadcastPage() {
                 <div className="text-sm font-semibold text-zinc-900">{subject}</div>
                 <div className="mt-2 whitespace-pre-wrap text-sm text-zinc-900">{message}</div>
                 <div className="mt-3 text-xs text-zinc-500">
-                  <div>Department: {selectedDepartment ? (departments.find(d => d.id === selectedDepartment)?.name ?? "â€”") : "All departments"}</div>
+                  <div>Department: {selectedDepartment ? (departments.find(d => d.id === selectedDepartment)?.name ?? "—") : "All departments"}</div>
                   <div>Status: {status || "All statuses"}</div>
                   <div>Flagged only: {flaggedOnly ? "Yes" : "No"}</div>
                 </div>
@@ -270,7 +270,7 @@ export default function EmailBroadcastPage() {
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white hover:bg-[#9c4d3c] transition-colors disabled:opacity-60"
                 >
                   {isSubmitting ? <Loader2 className="animate-spin" size={18} /> : <Mail size={18} />}
-                  <span>{isSubmitting ? "Sendingâ€¦" : "Send Email"}</span>
+                  <span>{isSubmitting ? "Sending…" : "Send Email"}</span>
                 </button>
               </div>
             </div>

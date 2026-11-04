@@ -85,7 +85,7 @@ export default async function MyAttendancePage() {
               {attendanceList.map((record) => (
                 <tr key={record.id}>
                   <td className="px-6 py-4 text-sm text-zinc-700">{formatDate(record.service_date)}</td>
-                  <td className="px-6 py-4 text-sm text-zinc-700">{record.departments?.name ?? "â€”"}</td>
+                  <td className="px-6 py-4 text-sm text-zinc-700">{record.departments?.name ?? "—"}</td>
                   <td className="px-6 py-4">
                     <span
                       className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${

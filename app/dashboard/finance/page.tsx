@@ -192,7 +192,7 @@ export default async function FinancePage({
                     </span>
                   </td>
                   <td className="px-6 py-4 text-sm text-zinc-700 capitalize">{t.category.replace("_", " ")}</td>
-                  <td className="px-6 py-4 text-sm text-zinc-700">{t.members?.full_name ?? "â€”"}</td>
+                  <td className="px-6 py-4 text-sm text-zinc-700">{t.members?.full_name ?? "—"}</td>
                   <td className={`px-6 py-4 text-sm font-semibold ${t.transaction_type === "income" ? "text-emerald-700" : "text-red-700"}`}>
                     {t.transaction_type === "income" ? "+" : "-"}{formatCurrency(Number(t.amount))}
                   </td>

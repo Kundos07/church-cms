@@ -128,7 +128,7 @@ export default function DepartmentForm({ teamMembers }: DepartmentFormProps) {
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
         >
           {isLoading ? <Loader2 className="animate-spin" size={18} /> : <CheckCircle size={18} />}
-          <span>{isLoading ? "Creatingâ€¦" : "Create Department"}</span>
+          <span>{isLoading ? "Creating…" : "Create Department"}</span>
         </button>
       </form>
     </div>

@@ -166,7 +166,7 @@ export default function AttendanceForm({ departments, initialServiceDate }: Atte
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
           >
             {isLoadingMembers ? <Loader2 className="animate-spin" size={18} /> : <CheckCircle2 size={18} />}
-            <span>{isLoadingMembers ? "Loading membersâ€¦" : "Continue to attendance"}</span>
+            <span>{isLoadingMembers ? "Loading members…" : "Continue to attendance"}</span>
           </button>
         </form>
       </div>
@@ -225,7 +225,7 @@ export default function AttendanceForm({ departments, initialServiceDate }: Atte
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#B65F4A] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
             >
               {isSaving ? <Loader2 className="animate-spin" size={18} /> : <CheckCircle2 size={18} />}
-              <span>{isSaving ? "Saving attendanceâ€¦" : "Save Attendance"}</span>
+              <span>{isSaving ? "Saving attendance…" : "Save Attendance"}</span>
             </button>
           </div>
         </div>

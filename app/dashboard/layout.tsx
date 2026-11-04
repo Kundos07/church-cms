@@ -34,14 +34,14 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       <div className="relative flex">
         <MobileSidebarWrapper role={profile.role} churchName={churchName} logoUrl={churchLogoUrl} />
 
-        <main className="flex-1 min-h-screen px-6 py-6 lg:ml-60">
-          <div className="mb-6 mt-12 flex flex-col gap-3 rounded-2xl bg-white/80 px-6 py-4 shadow-xl shadow-zinc-200/50 backdrop-blur-sm border border-zinc-100 lg:mt-0">
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500">Welcome</p>
-                <h1 className="text-2xl font-semibold text-ink">{churchName}</h1>
-                <p className="text-sm text-zinc-500">
-                  {profile.full_name} Â· <span className="capitalize">{profile.role}</span>
+        <main className="flex-1 min-h-screen px-4 py-4 sm:px-6 sm:py-6 lg:ml-60">
+          <div className="mb-4 ml-14 flex flex-col gap-3 rounded-2xl border border-zinc-100 bg-white/80 px-4 py-3 shadow-xl shadow-zinc-200/50 backdrop-blur-sm sm:px-6 sm:py-4 lg:mb-6 lg:ml-0">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="hidden text-sm font-semibold uppercase tracking-[0.2em] text-zinc-500 sm:block">Welcome</p>
+                <h1 className="truncate text-base font-semibold text-ink sm:text-2xl">{churchName}</h1>
+                <p className="truncate text-xs text-zinc-500 sm:text-sm">
+                  {profile.full_name} &middot; <span className="capitalize">{profile.role}</span>
                 </p>
               </div>
               <LogoutButton />

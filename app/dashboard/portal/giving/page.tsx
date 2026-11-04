@@ -90,7 +90,7 @@ export default async function MyGivingPage() {
                 <tr key={record.id}>
                   <td className="px-6 py-4 text-sm text-zinc-700">{formatDate(record.transaction_date)}</td>
                   <td className="px-6 py-4 text-sm text-zinc-700 capitalize">{record.category.replace("_", " ")}</td>
-                  <td className="px-6 py-4 text-sm text-zinc-700 capitalize">{record.payment_method ?? "â€”"}</td>
+                  <td className="px-6 py-4 text-sm text-zinc-700 capitalize">{record.payment_method ?? "—"}</td>
                   <td className="px-6 py-4 text-sm font-semibold text-emerald-700">{formatCurrency(Number(record.amount))}</td>
                 </tr>
               ))}

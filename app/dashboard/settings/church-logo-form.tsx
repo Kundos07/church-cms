@@ -66,7 +66,7 @@ export default function ChurchLogoForm({ churchId, currentLogoUrl, churchName }:
     <div className="rounded-2xl border border-zinc-100 bg-white p-8 shadow-xl shadow-zinc-200/50">
       <h2 className="mb-1 text-lg font-semibold text-[#252525]">Church Logo</h2>
       <p className="mb-4 text-sm text-zinc-600">
-        Upload a square image (at least 512x512px recommended) â€” it will appear in your sidebar and login page.
+        Upload a square image (at least 512x512px recommended) &mdash; it will appear in your sidebar and login page.
       </p>
 
       {error ? (
@@ -121,7 +121,7 @@ export default function ChurchLogoForm({ churchId, currentLogoUrl, churchName }:
         className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
       >
         {isLoading ? <Loader2 className="animate-spin" size={18} /> : <Upload size={18} />}
-        <span>{isLoading ? "Uploadingâ€¦" : "Upload Logo"}</span>
+        <span>{isLoading ? "Uploading…" : "Upload Logo"}</span>
       </button>
     </div>
   );

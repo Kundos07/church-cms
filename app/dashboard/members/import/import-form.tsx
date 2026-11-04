@@ -196,7 +196,7 @@ export default function ImportForm({ departments }: ImportFormProps) {
         {isParsing ? (
           <div className="mt-5 flex items-center justify-center gap-2 text-sm text-zinc-600">
             <Loader2 className="animate-spin" size={18} />
-            Parsing CSV fileâ€¦
+            Parsing CSV file&hellip;
           </div>
         ) : null}
       </div>
@@ -206,7 +206,7 @@ export default function ImportForm({ departments }: ImportFormProps) {
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-xl font-semibold text-[#252525]">Preview</h2>
-              <p className="mt-1 text-sm text-zinc-600">{parsedRows.length} rows found â€¢ {validRows.length} valid â€¢ {invalidRows.length} invalid</p>
+              <p className="mt-1 text-sm text-zinc-600">{parsedRows.length} rows found &bull; {validRows.length} valid &bull; {invalidRows.length} invalid</p>
             </div>
             <button
               type="button"
@@ -215,7 +215,7 @@ export default function ImportForm({ departments }: ImportFormProps) {
               className="inline-flex items-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#9c4d3c] disabled:opacity-60"
             >
               {isImporting ? <Loader2 className="animate-spin" size={18} /> : <ArrowRight size={18} />}
-              <span>{isImporting ? "Importingâ€¦" : `Import ${validRows.length} Members`}</span>
+              <span>{isImporting ? "Importing…" : `Import ${validRows.length} Members`}</span>
             </button>
           </div>
 
@@ -245,10 +245,10 @@ export default function ImportForm({ departments }: ImportFormProps) {
                 {validationResults.slice(0, 10).map((row) => (
                   <tr key={row.rowNumber} className="hover:bg-zinc-50">
                     <td className="px-4 py-3 text-zinc-700">{row.rowNumber}</td>
-                    <td className="px-4 py-3 text-zinc-900">{row.data.full_name || "â€”"}</td>
-                    <td className="px-4 py-3 text-zinc-700">{row.data.email || "â€”"}</td>
-                    <td className="px-4 py-3 text-zinc-700">{row.data.status || "â€”"}</td>
-                    <td className="px-4 py-3 text-zinc-700">{departments.find((department) => department.id === row.data.department_id)?.name || "â€”"}</td>
+                    <td className="px-4 py-3 text-zinc-900">{row.data.full_name || "—"}</td>
+                    <td className="px-4 py-3 text-zinc-700">{row.data.email || "—"}</td>
+                    <td className="px-4 py-3 text-zinc-700">{row.data.status || "—"}</td>
+                    <td className="px-4 py-3 text-zinc-700">{departments.find((department) => department.id === row.data.department_id)?.name || "—"}</td>
                   </tr>
                 ))}
               </tbody>

@@ -25,11 +25,12 @@ export default function LogoutButton() {
   return (
     <button
       onClick={handleLogout}
-      className="flex items-center gap-2 bg-[#252525] text-white px-4 py-2 rounded-xl hover:bg-[#9c4d3c] transition-colors"
+      aria-label="Sign out"
+      className="flex h-10 w-10 items-center justify-center gap-2 rounded-xl bg-[#252525] px-3 py-3 text-white transition-colors hover:bg-[#9c4d3c] sm:h-auto sm:w-auto sm:px-4 sm:py-2"
       disabled={loading}
     >
       {loading ? <Loader2 className="animate-spin" size={16} /> : <LogOut size={16} />}
-      <span className="text-sm font-medium">Sign out</span>
+      <span className="hidden text-sm font-medium sm:inline">Sign out</span>
     </button>
   );
 }

@@ -289,7 +289,7 @@ export default function SmsBroadcastPage() {
                 <div className="text-sm font-medium text-zinc-700 mb-2">Review message</div>
                 <div className="whitespace-pre-wrap text-sm text-zinc-900">{message}</div>
                 <div className="mt-3 text-xs text-zinc-500">
-                  <div>Department: {selectedDepartment ? (departments.find(d => d.id === selectedDepartment)?.name ?? "â€”") : "All departments"}</div>
+                  <div>Department: {selectedDepartment ? (departments.find(d => d.id === selectedDepartment)?.name ?? "—") : "All departments"}</div>
                   <div>Status: {status || "All statuses"}</div>
                   <div>Flagged only: {flaggedOnly ? "Yes" : "No"}</div>
                 </div>
@@ -326,7 +326,7 @@ export default function SmsBroadcastPage() {
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#252525] px-4 py-3 text-sm font-semibold text-white hover:bg-[#9c4d3c] transition-colors disabled:opacity-60"
                 >
                   {isSubmitting ? <Loader2 className="animate-spin" size={18} /> : <MessageSquare size={18} />}
-                  <span>{isSubmitting ? "Sendingâ€¦" : "Send SMS"}</span>
+                  <span>{isSubmitting ? "Sending…" : "Send SMS"}</span>
                 </button>
               </div>
             </div>

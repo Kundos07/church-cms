@@ -271,51 +271,55 @@ export default async function Page() {
   }
 
   return (
-    <div className="space-y-6">
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-teal bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div className="text-sm text-zinc-500">Total Members</div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-soft text-teal-deep">
+    <div className="space-y-4 sm:space-y-6">
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-100 bg-white p-4 shadow sm:p-6">
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-teal" />
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 text-xs text-zinc-500 sm:text-sm">Total Members</div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-soft text-teal-deep sm:h-10 sm:w-10">
               <Users />
             </div>
           </div>
-          <div className="mt-4 text-2xl font-semibold">{memberCount.toLocaleString()}</div>
+          <div className="mt-4 text-2xl font-semibold text-[#252525] sm:text-3xl">{memberCount.toLocaleString()}</div>
         </div>
 
-        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-sage bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div className="text-sm text-zinc-500">This Week&apos;s Attendance</div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sage-soft text-sage-deep">
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-100 bg-white p-4 shadow sm:p-6">
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-sage" />
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 text-xs text-zinc-500 sm:text-sm">This Week&apos;s Attendance</div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-soft text-sage-deep sm:h-10 sm:w-10">
               <Calendar />
             </div>
           </div>
-          <div className="mt-4 text-2xl font-semibold">{thisWeekAttendance.toLocaleString()}</div>
+          <div className="mt-4 text-2xl font-semibold text-[#252525] sm:text-3xl">{thisWeekAttendance.toLocaleString()}</div>
         </div>
 
-        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-plum bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div className="text-sm text-zinc-500">Active Departments</div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-plum-soft text-plum-deep">
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-100 bg-white p-4 shadow sm:p-6">
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-plum" />
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 text-xs text-zinc-500 sm:text-sm">Active Departments</div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-plum-soft text-plum-deep sm:h-10 sm:w-10">
               <Layers />
             </div>
           </div>
-          <div className="mt-4 text-2xl font-semibold">{(departmentCount ?? 0).toLocaleString()}</div>
+          <div className="mt-4 text-2xl font-semibold text-[#252525] sm:text-3xl">{(departmentCount ?? 0).toLocaleString()}</div>
         </div>
 
-        <div className="rounded-2xl border border-brand-soft border-t-2 border-t-brand bg-brand-soft p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div>
-              <div className="text-sm text-brand-dark">Attendance Follow-up</div>
+        <div className="relative overflow-hidden rounded-2xl border border-brand-soft bg-brand-soft p-4 shadow sm:p-6">
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-brand" />
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-xs text-brand-dark sm:text-sm">Attendance Follow-up</div>
               <div className="text-xs text-brand-dark/80">3+ consecutive absences</div>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-dark">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-dark sm:h-10 sm:w-10">
               <AlertTriangle />
             </div>
           </div>
           <Link
             href="/dashboard/members?flagged=true"
-            className="mt-4 block text-2xl font-semibold text-brand-dark hover:underline"
+            className="mt-4 block text-2xl font-semibold text-brand-dark hover:underline sm:text-3xl"
           >
             {needsFollowUpCount.toLocaleString()}
           </Link>
@@ -324,26 +328,26 @@ export default async function Page() {
 
       
 
-      <section className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
+      <section className="rounded-2xl border border-zinc-100 bg-white p-4 shadow sm:p-6">
         <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">Quick Actions</h3>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row">
           <Link
             href="/dashboard/communication/sms"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark sm:w-auto"
           >
             <MessageSquare size={16} />
             Send SMS
           </Link>
           <Link
             href="/dashboard/members/new"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:bg-zinc-50"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:bg-zinc-50 sm:w-auto"
           >
             <UserPlus size={16} className="text-teal" />
             Add Member
           </Link>
           <Link
             href="/dashboard/events"
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:bg-zinc-50"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:bg-zinc-50 sm:w-auto"
           >
             <CalendarPlus size={16} className="text-amber" />
             Add Event
@@ -351,35 +355,38 @@ export default async function Page() {
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-amber bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div className="text-sm text-zinc-500">This Month&apos;s Giving</div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-soft text-amber-deep">
+      <section className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-100 bg-white p-4 shadow sm:p-6">
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-amber" />
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 text-xs text-zinc-500 sm:text-sm">This Month&apos;s Giving</div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-soft text-amber-deep sm:h-10 sm:w-10">
               <DollarSign />
             </div>
           </div>
-          <Link href="/dashboard/finance" className="mt-4 block text-2xl font-semibold text-ink hover:underline">
+          <Link href="/dashboard/finance" className="mt-4 block text-2xl font-semibold text-[#252525] hover:underline sm:text-3xl">
             {formatCurrency(monthlyGivingTotal)}
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-brand bg-white p-6 shadow">
-          <div className="flex items-center justify-between">
-            <div className="text-sm text-zinc-500">Open Pastoral Care</div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-dark">
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-100 bg-white p-4 shadow sm:p-6">
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-brand" />
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0 text-xs text-zinc-500 sm:text-sm">Open Pastoral Care</div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-dark sm:h-10 sm:w-10">
               <HeartHandshake />
             </div>
           </div>
-          <Link href="/dashboard/care" className="mt-4 block text-2xl font-semibold text-ink hover:underline">
+          <Link href="/dashboard/care" className="mt-4 block text-2xl font-semibold text-[#252525] hover:underline sm:text-3xl">
             {(openCareCount ?? 0).toLocaleString()}
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-zinc-100 border-t-2 border-t-teal bg-white p-6 shadow">
-          <div className="mb-2 flex items-center justify-between">
-            <div className="text-sm text-zinc-500">Attendance Trend</div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-soft text-teal-deep">
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-100 bg-white p-4 shadow sm:p-6">
+          <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-teal" />
+          <div className="mb-2 flex items-start justify-between gap-2">
+            <div className="min-w-0 text-xs text-zinc-500 sm:text-sm">Attendance Trend</div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-soft text-teal-deep sm:h-10 sm:w-10">
               <TrendingUp />
             </div>
           </div>
@@ -387,7 +394,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
+      <section className="rounded-2xl border border-zinc-100 bg-white p-4 shadow sm:p-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">
             <span aria-hidden="true" className="h-4 w-1 rounded-full bg-amber" />
@@ -402,16 +409,16 @@ export default async function Page() {
         ) : (
           <div className="space-y-3">
             {upcomingEvents.map((event: UpcomingEvent) => (
-              <div key={event.id} className="flex items-center justify-between rounded-xl border border-zinc-100 px-4 py-3">
-                <span className="text-sm font-medium text-zinc-900">{event.title}</span>
-                <span className="rounded-full bg-amber-soft px-2 py-1 text-xs font-semibold text-amber-deep">{formatEventDate(event.event_date)}</span>
+              <div key={event.id} className="flex items-center justify-between gap-3 rounded-xl border border-zinc-100 px-4 py-3">
+                <span className="min-w-0 text-sm font-medium text-zinc-900">{event.title}</span>
+                <span className="shrink-0 rounded-full bg-amber-soft px-2 py-1 text-xs font-semibold text-amber-deep">{formatEventDate(event.event_date)}</span>
               </div>
             ))}
           </div>
         )}
       </section>
       
-      <section className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
+      <section className="rounded-2xl border border-zinc-100 bg-white p-4 shadow sm:p-6">
         <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">
           <span aria-hidden="true" className="h-4 w-1 rounded-full bg-brand" />
           Birthdays & Anniversaries (Next 7 Days)
@@ -421,14 +428,14 @@ export default async function Page() {
         ) : (
           <div className="space-y-3">
             {upcomingCelebrations.map((c: any) => (
-              <div key={`${c.member_id}-${c.occasion}`} className="flex items-center justify-between rounded-xl border border-zinc-100 px-4 py-3">
-                <span className="text-sm font-medium text-zinc-900">
+              <div key={`${c.member_id}-${c.occasion}`} className="flex items-center justify-between gap-3 rounded-xl border border-zinc-100 px-4 py-3">
+                <span className="min-w-0 text-sm font-medium text-zinc-900">
                   {c.full_name}
                   <span className="ml-2 rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold capitalize text-brand-dark">
                     {c.occasion}
                   </span>
                 </span>
-                <span className="text-xs text-zinc-500">
+                <span className="shrink-0 text-xs text-zinc-500">
                   {new Date(c.celebration_date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                 </span>
               </div>
@@ -437,7 +444,7 @@ export default async function Page() {
         )}
       </section>
 
-      <section className="rounded-2xl border border-zinc-100 bg-white p-6 shadow">
+      <section className="rounded-2xl border border-zinc-100 bg-white p-4 shadow sm:p-6">
         <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] text-zinc-500">
           <span aria-hidden="true" className="h-4 w-1 rounded-full bg-plum" />
           Member Demographics
